@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { UserPen, UserRoundX, Search, Save, UserPlus } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../services/apiUrl';
 import { Aviso, ConfirmDialog, Dato, PageHeader } from '../components/ui';
 
 function Clientes() {
@@ -19,7 +20,7 @@ function Clientes() {
       setCargandoLista(true);
       setErrorLista('');
       try {
-        const response = await axios.get('http://localhost:3000/api/clientes');
+        const response = await axios.get(`${API_URL}/clientes`);
         if (vigente) setListaClientes(response.data);
       } catch (error) {
         if (vigente) setErrorLista(error.response?.data?.mensaje || 'Error al cargar los clientes');
@@ -48,7 +49,7 @@ function Clientes() {
     setProcesando(true);
     setMensaje('');
     try {
-      const response = await axios.post('http://localhost:3000/api/clientes', datosCrear);
+      const response = await axios.post(`${API_URL}/clientes`, datosCrear);
       setMensaje(response.data.mensaje || 'Cliente creado exitosamente');
       setDatosCrear({ documento: '', nombre: '', apellido: '', telefono: '', email: '' });
       setModal(null);
@@ -90,7 +91,7 @@ function Clientes() {
     if (!editar) setClientesConsultados([]);
     setBuscando(true);
     try {
-      const response = await axios.get(`http://localhost:3000/api/clientes/${encodeURIComponent(documento)}`);
+      const response = await axios.get(`${API_URL}/clientes/${encodeURIComponent(documento)}`);
       if (editar) {
         const cliente = response.data;
         setDatosModificar({
@@ -129,7 +130,7 @@ function Clientes() {
     setProcesando(true);
     try {
       const response = await axios.put(
-        `http://localhost:3000/api/clientes/${datosModificar.documento}`, payload
+        `${API_URL}/clientes/${datosModificar.documento}`, payload
       );
       setMensaje(response.data.mensaje);
       setDatosModificar({ documento: '', nombre: '', apellido: '', telefono: '', email: '' });
@@ -148,7 +149,7 @@ function Clientes() {
     setProcesando(true);
     setMensaje('');
     try {
-      const response = await axios.patch(`http://localhost:3000/api/clientes/${clienteAEliminar}/baja`);
+      const response = await axios.patch(`${API_URL}/clientes/${clienteAEliminar}/baja`);
       setMensaje(response.data.mensaje);
       setClientesConsultados([]);
       setRevision((actual) => actual + 1);

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Building2, Pencil, Save, Search, Trash2 } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../services/apiUrl';
 import { Aviso, ConfirmDialog, Dato, PageHeader } from '../components/ui';
 
-const API = 'http://localhost:3000/api/proveedores';
+const API = `${API_URL}/proveedores`;
 const FORM_VACIO = { cuit: '', razon_social: '', telefono: '', email: '', direccion: '' };
 
 function Proveedores() {

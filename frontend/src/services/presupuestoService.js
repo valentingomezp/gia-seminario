@@ -1,7 +1,5 @@
 import axios from 'axios';
-
-// Misma base que usan Vehiculos.jsx y RepuestoInsumo.jsx
-const API_URL = 'http://localhost:3000/api';
+import { API_URL } from './apiUrl';
 
 export const presupuestoService = {
   // SCRUM-19: ingresos pendientes de revisión/presupuesto

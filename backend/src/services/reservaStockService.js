@@ -16,7 +16,7 @@ const { centesimas, decimal } = require('../utils/stock');
 const clave = (codigo, cuit) => `${codigo}|${cuit}`;
 
 const SQL_RESERVAS = `
-  SELECT d.codigo_repuesto AS codigo, d.cuit_proveedor, SUM(d.cantidad)::text AS reservado
+  SELECT d.codigo_repuesto AS codigo, d.cuit_proveedor, CAST(SUM(d.cantidad) AS CHAR) AS reservado
   FROM detalle_ot_repuestos d
   JOIN ordenes_trabajo o ON o.id = d.orden_trabajo_id
   JOIN estados e ON e.id = o.estado_id
@@ -65,7 +65,7 @@ const conDisponibilidad = (articulo, reservas) => {
 const SQL_DETALLE = `
   SELECT o.id AS orden_trabajo_id, e.nombre AS estado, o.fecha_generacion,
          v.patente, v.marca, v.modelo, c.apellido, c.nombre,
-         SUM(d.cantidad)::text AS cantidad
+         CAST(SUM(d.cantidad) AS CHAR) AS cantidad
   FROM detalle_ot_repuestos d
   JOIN ordenes_trabajo o ON o.id = d.orden_trabajo_id
   JOIN estados e ON e.id = o.estado_id

@@ -43,7 +43,7 @@ test.each([{cantidad:'3.00'},{codigo:'OTRO'},{cuit_proveedor:'20999999999'}])('U
 });
 test('rechaza contexto de unidad desactualizado',async()=>{await expect(registrarIngresoStock(clave,datos({unidad_medida_esperada:'Litros'}))).rejects.toMatchObject({codigo:'UNIDAD_CAMBIADA'});expect(r.update).not.toHaveBeenCalled();});
 test('fallo de la constancia revierte la transacción del stock',async()=>{
-  db.query.mockImplementation(async q=>{if(q.startsWith('INSERT'))throw new Error('fallo persistencia');return [];});
+  db.query.mockImplementation(async q=>{if(q.startsWith('INSERT INTO solicitudes_incremento_stock'))throw new Error('fallo persistencia');return [];});
   await expect(registrarIngresoStock(clave,datos())).rejects.toThrow('fallo persistencia');expect(t.rollback).toHaveBeenCalled();expect(t.commit).not.toHaveBeenCalled();
 });
 test.each([0,4,100])('edición general rechaza stock incluso si vale %p',stock_actual=>expect(validarDatosModificados({stock_actual},r).join(' ')).toMatch(/Registrar ingreso/));
@@ -57,7 +57,7 @@ test('alta conserva saldo inicial y valida fraccionabilidad',()=>{
 
 test('endpoint informa migración pendiente sin escribir stock',async()=>{
  const {ingresarStock}=require('../../src/controllers/ingresoStockController');
- db.query.mockRejectedValue(Object.assign(new Error('tabla ausente'),{original:{code:'42P01'}}));
+ db.query.mockRejectedValue(Object.assign(new Error('tabla ausente'),{original:{code:'ER_NO_SUCH_TABLE'}}));
  const res={status:jest.fn().mockReturnThis(),json:jest.fn()},next=jest.fn();await ingresarStock({params:clave,body:datos()},res,next);
  expect(res.status).toHaveBeenCalledWith(503);expect(res.json).toHaveBeenCalledWith(expect.objectContaining({codigo:'MIGRACION_PENDIENTE'}));expect(r.update).not.toHaveBeenCalled();expect(t.rollback).toHaveBeenCalled();expect(next).not.toHaveBeenCalled();
 });

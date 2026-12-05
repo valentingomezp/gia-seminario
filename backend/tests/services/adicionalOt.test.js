@@ -106,7 +106,7 @@ it('reconoce UUID confirmado antes de validar estado, stock o catálogo', async 
   expect(await agregarRepuesto(7, repuesto({ solicitud_id: uuid.toUpperCase() }))).toHaveProperty('repetido', true);
   expect(models.OrdenTrabajo.findByPk).not.toHaveBeenCalled();
   expect(articulo.update).not.toHaveBeenCalled();
-  expect(models.sequelize.query).toHaveBeenCalledWith(expect.stringContaining('pg_advisory_xact_lock'), expect.objectContaining({ transaction, replacements: { solicitud_id: uuid } }));
+  expect(models.sequelize.query).toHaveBeenCalledWith(expect.stringContaining('bloqueos_solicitud'), expect.objectContaining({ transaction, replacements: { id: require('../../src/database/bloqueos').filaDeBloqueo(uuid) } }));
 });
 it.each([{ cantidad: 3 }, { codigo_repuesto: 'OTRO' }, { precio_unitario_esperado: 149 }])('UUID con otro contenido no duplica %p', async (extra) => {
   models.DetalleOtRepuesto.findOne.mockResolvedValue({ orden_trabajo_id: 7, ...repuesto(), precio_unitario_historico: 150 });

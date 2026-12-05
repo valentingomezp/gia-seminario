@@ -1,5 +1,6 @@
 const { sequelize, OrdenTrabajo, Estado, Servicio, RepuestoInsumo, DetalleOtServicio, DetalleOtRepuesto } = require('../models');
 const { obtenerDetalle } = require('./ordenTrabajoService');
+const { bloquearSolicitud } = require('../database/bloqueos');
 const { AMBITO_ORDEN_TRABAJO, ESTADOS_ORDEN_TRABAJO } = require('../constants/ordenTrabajoConstants');
 const { validarDatosAdicional, errorAdicional } = require('../middlewares/validarAdicionalOt');
 const { centesimas, validarCantidad } = require('../utils/stock');
@@ -21,7 +22,7 @@ const registrar = async (id, datos, tipo) => {
   const OtroModelo = tipo === 'servicio' ? DetalleOtRepuesto : DetalleOtServicio;
   const repetido = await sequelize.transaction(async (transaction) => {
     // Mismo UUID global para los dos tipos y todas las OT. Tomar antes de cualquier fila.
-    await sequelize.query('SELECT pg_advisory_xact_lock(hashtext(:solicitud_id))', { replacements: { solicitud_id }, transaction });
+    await bloquearSolicitud(sequelize, solicitud_id, transaction);
     const anterior = await Modelo.findOne({ where: { solicitud_id }, transaction });
     const otro = await OtroModelo.findOne({ where: { solicitud_id }, transaction });
     if (otro || (anterior && !coincide(anterior, id, datos, tipo))) {

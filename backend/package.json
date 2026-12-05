@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "API del sistema de gestión del Taller El Palomo (Express + Sequelize + MySQL)",
   "main": "index.js",
   "scripts": {
     "start": "node src/index.js",
@@ -10,18 +10,13 @@
     "test:watch": "cross-env NODE_ENV=test jest --watch --runInBand",
     "test:coverage": "cross-env NODE_ENV=test jest --coverage --runInBand",
     "test:repuestos": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test jest --runInBand --runTestsByPath tests/controllers/repuestoController.test.js tests/services/preciosRepuesto.test.js tests/controllers/preciosRepuestoRoutes.test.js tests/services/consultaStock.test.js tests/services/ingresoStock.test.js",
-    "test:repuestos:postgres": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test SCRUM49_PG_INTEGRATION=1 jest --runInBand --config jest.scrum49.integration.config.js",
-    "test:stock:postgres": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test SCRUM51_PG_INTEGRATION=1 jest --runInBand --config jest.scrum51.integration.config.js",
-    "test:ingreso-stock:postgres": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test SCRUM50_PG_INTEGRATION=1 jest --runInBand --config jest.scrum50.integration.config.js",
-    "test:ot:postgres": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test OT_PG_INTEGRATION=1 jest --runInBand --config jest.ot.integration.config.js",
     "db:plan": "node scripts/prepararBase.js --plan",
     "db:prepare": "node scripts/prepararBase.js",
     "db:check": "node scripts/prepararBase.js --check",
     "db:demo": "node scripts/cargarDatosDemo.js",
     "db:demo:reset": "node scripts/cargarDatosDemo.js --reset",
     "usuario:admin": "node scripts/crearAdministrador.js",
-    "test:entorno": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test jest --runInBand --runTestsByPath tests/database/entorno.test.js",
-    "test:entorno:postgres:readonly": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test DB_ENV_FILE=.env.test SPRINT3_READONLY=1 jest --runInBand --config jest.entorno.integration.config.js"
+    "test:entorno": "cross-env NODE_ENV=test DB_NAME=taller_palomo_test jest --runInBand --runTestsByPath tests/database/entorno.test.js"
   },
   "keywords": [],
   "author": "",
@@ -31,9 +26,8 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "mysql2": "^3.26.1",
     "nodemailer": "^7.0.13",
-    "pg": "^8.23.0",
-    "pg-hstore": "^2.3.4",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
@@ -41,5 +35,8 @@
     "jest": "^30.5.2",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

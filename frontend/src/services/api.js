@@ -1,29 +1,20 @@
 import axios from 'axios';
+import { API_URL } from './apiUrl';
+
+export { API_URL };
 
 // Cliente HTTP centralizado para todo el proyecto.
 // Cualquier servicio (clienteService, vehiculoService, etc.) debe
 // importar esta instancia en vez de usar axios directamente.
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: API_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Interceptor de request: punto único para inyectar headers comunes
-// (por ejemplo, un token de autenticación) a futuro.
-api.interceptors.request.use(
-  (config) => {
-    // Ejemplo a futuro:
-    // const token = localStorage.getItem('token');
-    // if (token) config.headers.Authorization = `Bearer ${token}`;
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
+// El token de sesión se agrega en services/sesion.js.
 
 // Interceptor de response: manejo global de errores.
 // Cada componente puede seguir usando try/catch para su lógica

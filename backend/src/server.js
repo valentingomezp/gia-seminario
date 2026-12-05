@@ -10,7 +10,7 @@ const iniciarServidor = async ({ app, sequelize, port = 3000, verificar = verifi
       resolve(escuchando);
     });
   });
-  logger.log('PostgreSQL verificado: ' + resultado.base + '. API en puerto ' + port + '.');
+  logger.log('MySQL verificado: ' + resultado.base + '. API en puerto ' + port + '.');
   return servidor;
 };
 module.exports = { iniciarServidor };

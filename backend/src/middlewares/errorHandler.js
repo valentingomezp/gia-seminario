@@ -29,7 +29,7 @@ const errorHandler = (err, req, res, next) => {
     return res.status(400).json({
       success: false,
       mensaje: 'La referencia a la entidad relacionada no existe o no es válida',
-      detalle: err.parent ? err.parent.detail : undefined
+      detalle: err.parent ? (err.parent.detail ?? err.parent.sqlMessage) : undefined
     });
   }
 

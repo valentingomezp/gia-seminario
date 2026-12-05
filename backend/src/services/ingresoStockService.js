@@ -1,6 +1,7 @@
 const { QueryTypes } = require('sequelize');
 const db = require('../config/database');
 const Repuesto = require('../models/Repuesto_Insumo');
+const { bloquearSolicitud } = require('../database/bloqueos');
 const { errorStock, MAXIMO_CENTESIMAS, centesimas, decimal, validarCantidad } = require('../utils/stock');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -13,7 +14,7 @@ const registrarIngresoStock = async (clave, datos = {}) => {
   return db.transaction(async (transaction) => {
     // Serializa el mismo UUID global, incluso si se lo reenvía para otro artículo.
     // Una colisión del hash solo serializa solicitudes distintas; nunca las confunde.
-    await db.query('SELECT pg_advisory_xact_lock(hashtext(:solicitud_id))', { replacements: { solicitud_id }, transaction });
+    await bloquearSolicitud(db, solicitud_id, transaction);
     const [existente] = await db.query('SELECT * FROM solicitudes_incremento_stock WHERE solicitud_id = :solicitud_id', { replacements: { solicitud_id }, type: QueryTypes.SELECT, transaction });
     if (existente) {
       if (existente.codigo !== identidad.codigo || existente.cuit_proveedor !== identidad.cuit_proveedor || centesimas(existente.cantidad) !== aumento) {

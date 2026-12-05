@@ -1,3 +1,5 @@
+> **Documento histórico (PostgreSQL).** Desde diciembre de 2026 el sistema usa MySQL: ver [BASE-DE-DATOS-MYSQL.md](BASE-DE-DATOS-MYSQL.md).
+
 # Preparación de entorno e integración — Sprint 3
 
 Fecha: 27/10/2026. No se crearon bases ni se ejecutaron cambios de esquema/datos durante esta preparación. Las conexiones reales se limitaron a comprobaciones de solo lectura de taller_palomo_test. La creación de taller_palomo_dev y cualquier preparación de taller_mecanico_db quedan pendientes de autorización.

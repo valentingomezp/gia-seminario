@@ -4,7 +4,7 @@ const { patenteParcial, documentoParcial } = require('../../src/utils/busquedaPa
 
 describe('busqueda parcial', () => {
   it('patente: contiene, sin distinguir mayúsculas e ignorando espacios y guiones', () => {
-    expect(patenteParcial(' ab 1-2 ')).toEqual({ patente: { [Op.iLike]: '%AB12%' } });
+    expect(patenteParcial(' ab 1-2 ')).toEqual({ patente: { [Op.like]: '%AB12%' } });
   });
 
   it('DNI: contiene, solo con los dígitos', () => {
@@ -12,7 +12,7 @@ describe('busqueda parcial', () => {
   });
 
   it('escapa los comodines de LIKE para buscarlos literalmente', () => {
-    expect(patenteParcial('a%b_')).toEqual({ patente: { [Op.iLike]: '%A\\%B\\_%' } });
+    expect(patenteParcial('a%b_')).toEqual({ patente: { [Op.like]: '%A\\%B\\_%' } });
   });
 
   it('sin texto no filtra', () => {

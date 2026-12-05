@@ -9,11 +9,11 @@ El propósito principal del software es agilizar el trabajo del dueño de un tal
 
 ## 🛠️ Stack Tecnológico
 
-El sistema utiliza una arquitectura Cliente-Servidor comunicada a través de una API REST, implementando el Stack PERN: 
+El sistema utiliza una arquitectura Cliente-Servidor comunicada a través de una API REST:
 
 *   **Frontend:** React.js empaquetado con Vite (JavaScript/TypeScript)[cite: 1].
 *   **Backend:** Node.js utilizando el framework Express.js para la API RESTful
-*   **Base de Datos:** PostgreSQL para persistencia de datos. 
+*   **Base de Datos:** MySQL 8 / MariaDB (compatible con Hostinger y phpMyAdmin).
 *   **ORM:** Sequelize para modelar la base de datos desde el código.
 
 ## 📂 Estructura del Proyecto
@@ -99,6 +99,10 @@ El equipo a cargo del desarrollo está conformado por:
 
 **Docentes de Cátedra:** Ing. María Cecilia Ortiz, Ing. Daniel Rodolfo Herrera, Ing. Rita Pérez Macchi.
 
-## Preparación del entorno — Sprint 3
+## Preparación del entorno
 
-La instalación y actualización del esquema se ejecutan explícitamente antes de iniciar la API. Consultar [la guía de preparación](docs/PREPARACION-ENTORNO-SPRINT3.md) para crear un entorno de desarrollo independiente, revisar una base existente y proteger las credenciales. El servidor no sincroniza ni migra tablas automáticamente.
+El esquema se crea explícitamente antes de iniciar la API, importando `backend/migrations/001_esquema_mysql.sql` en phpMyAdmin o con `npm run db:prepare`. El servidor no crea ni modifica tablas: al arrancar verifica que el esquema esté completo. Ver [Base de datos MySQL](docs/BASE-DE-DATOS-MYSQL.md).
+
+## Publicación
+
+Se publica en Hostinger como una sola app Node.js (API + frontend compilado), con deploy automático en cada push a `main`. Ver [Publicar en Hostinger](docs/DEPLOY-HOSTINGER.md).

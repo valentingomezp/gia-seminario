@@ -1,6 +1,5 @@
 // SCRUM-26: ruta del historial de OT. El servicio se simula: acá se prueba la validación
-// de filtros y la respuesta HTTP, sin base de datos. La consulta real está en
-// tests/integration/ordenTrabajo.postgres.integration.js.
+// de filtros y la respuesta HTTP, sin base de datos.
 jest.mock('../../src/services/ordenTrabajoService', () => ({
   listarOrdenes: jest.fn(),
   listarHistorial: jest.fn(),

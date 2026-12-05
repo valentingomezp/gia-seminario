@@ -45,7 +45,7 @@ describe('Proveedores', () => {
     await usuario.type(within(dialogo).getByLabelText('Razón social *'), 'Frenos Córdoba S.R.L.');
     await usuario.click(within(dialogo).getByRole('button', { name: /registrar proveedor/i }));
 
-    expect(axios.post).toHaveBeenCalledWith('http://localhost:3000/api/proveedores', expect.objectContaining({ cuit: '30712345032', razon_social: 'Frenos Córdoba S.R.L.' }));
+    expect(axios.post).toHaveBeenCalledWith('/api/proveedores', expect.objectContaining({ cuit: '30712345032', razon_social: 'Frenos Córdoba S.R.L.' }));
     expect(await screen.findByText('Proveedor registrado exitosamente')).toBeInTheDocument();
     expect(axios.get.mock.calls.filter(([url]) => url.endsWith('/api/proveedores'))).toHaveLength(2);
   });
@@ -61,11 +61,11 @@ describe('Proveedores', () => {
     const dialogo = await screen.findByRole('dialog', { name: 'Modificar proveedor' });
     await usuario.type(within(dialogo).getByLabelText('Teléfono'), '351 455-3321');
     await usuario.click(within(dialogo).getByRole('button', { name: /guardar cambios/i }));
-    expect(axios.put).toHaveBeenCalledWith('http://localhost:3000/api/proveedores/30712345024', expect.not.objectContaining({ cuit: expect.anything() }));
+    expect(axios.put).toHaveBeenCalledWith('/api/proveedores/30712345024', expect.not.objectContaining({ cuit: expect.anything() }));
 
     await usuario.click(await screen.findByRole('button', { name: 'Dar de baja proveedor Autopartes La Docta S.A.' }));
     await usuario.click(screen.getByRole('button', { name: 'Sí, dar de baja' }));
-    expect(axios.delete).toHaveBeenCalledWith('http://localhost:3000/api/proveedores/30712345024');
+    expect(axios.delete).toHaveBeenCalledWith('/api/proveedores/30712345024');
     expect(await screen.findByText('Baja de proveedor registrada correctamente')).toBeInTheDocument();
   });
 });

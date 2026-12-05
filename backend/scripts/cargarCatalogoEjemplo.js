@@ -18,7 +18,7 @@ const validarArticulo = datos => {
 const auditarDestino = async (db,transaction) => {
   const {QueryTypes}=require('sequelize');
   const leer=sql=>db.query(sql,{transaction,type:QueryTypes.SELECT});
-  const [actual]=await leer('SELECT current_database() AS base');assert.equal(actual.base,BASE_PRUEBA);
+  const [actual]=await leer('SELECT DATABASE() AS base');assert.equal(actual.base,BASE_PRUEBA);
   for (const tabla of ['clientes','vehiculos','servicios']) assert.equal(Number((await leer('SELECT COUNT(*) AS n FROM '+tabla))[0].n),0,'Se detectaron registros ajenos a las pruebas conocidas.');
   const claves=new Set(grupos.flatMap(g=>g.variantes.map(v=>JSON.stringify([v.codigo,v.cuit_proveedor]))));
   claves.add(JSON.stringify(['LEGACY','20000000001']));claves.add(JSON.stringify(['NUEVO','20000000001']));
@@ -34,12 +34,12 @@ const auditarDestino = async (db,transaction) => {
 const cargarDatos = async ({db,Proveedor,RepuestoGeneral,RepuestoInsumo}) => db.transaction(async transaction => {
   const {QueryTypes}=require('sequelize');
   const {validarGrupoActivo}=require('../src/services/repuestoGeneralService');
-  await db.query('SELECT pg_advisory_xact_lock(20261028, 4)',{transaction});
+  await require('../src/database/bloqueos').bloquearSolicitud(db,'carga-catalogo-ejemplo',transaction);
   await auditarDestino(db,transaction);
   const tablas=['clientes','vehiculos','servicios','proveedores','repuestos_generales','repuestos_insumos','configuracion_precios','historial_precios_repuestos','solicitudes_incremento_stock'];
   const snapshot=async()=>{
     const resultado={};
-    for(const tabla of tablas)resultado[tabla]=await db.query('SELECT to_jsonb(t) AS fila FROM '+tabla+' t',{transaction,type:QueryTypes.SELECT});
+    for(const tabla of tablas)resultado[tabla]=(await db.query('SELECT * FROM `'+tabla+'`',{transaction,type:QueryTypes.SELECT})).map(fila=>({fila}));
     return resultado;
   };
   const antes=await snapshot();
@@ -81,7 +81,7 @@ const ejecutar = async (args=process.argv.slice(2)) => {
   const {cargarEntorno,opcionesBase}=require('../src/config/databaseOptions');
   const env=cargarEntorno({...process.env,DB_ENV_FILE:process.env.DB_ENV_FILE||'.env.test',DB_NAME:BASE_PRUEBA});
   const conexion=opcionesBase(env);
-  assert.ok(['localhost','127.0.0.1','::1'].includes(conexion.host),'Esta carga requiere PostgreSQL local.');
+  assert.ok(['localhost','127.0.0.1','::1'].includes(conexion.host),'Esta carga requiere MySQL local.');
   Object.assign(process.env,{DB_NAME:BASE_PRUEBA,DB_USER:conexion.username,DB_PASSWORD:conexion.password,DB_HOST:conexion.host,DB_PORT:String(conexion.port)});
   const modelos=require('../src/models');
   const {verificarBase}=require('../src/database/verificarEsquema');

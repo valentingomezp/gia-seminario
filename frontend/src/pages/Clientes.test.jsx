@@ -58,7 +58,7 @@ describe('Búsqueda de clientes', () => {
     const resultadoDni = await screen.findByRole('heading', { name: 'Gómez, Luis' });
     expect(screen.queryByRole('heading', { name: 'Pérez, Ana' })).not.toBeInTheDocument();
     expect(formularioNombre.compareDocumentPosition(resultadoDni) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(axios.get).toHaveBeenCalledWith('http://localhost:3000/api/clientes/37123456');
+    expect(axios.get).toHaveBeenCalledWith('/api/clientes/37123456');
 
     await usuario.click(within(formularioNombre).getByRole('button', { name: 'Buscar' }));
     expect(screen.getByRole('heading', { name: 'Pérez, Ana' })).toBeInTheDocument();

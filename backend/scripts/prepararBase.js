@@ -22,7 +22,6 @@ const ejecutar = async (args = process.argv.slice(2), dependencias = {}) => {
   const db = dependencias.db || require('../src/config/database');
   try {
     if (db.getDatabaseName() !== opciones.database) throw new Error('DB_NAME no coincide con --database; revise el entorno seleccionado.');
-    // El indicador CLI `plan` es booleano; el ejecutor reserva `plan` para las migraciones.
     return opciones.check ? await verificarBase(db, opciones.database) : await prepararEsquema(db, { database: opciones.database, apply: opciones.apply });
   } finally { await db.close(); }
 };

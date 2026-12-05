@@ -39,7 +39,6 @@ const ejecutar = async (args = process.argv.slice(2)) => {
   const password_hash = await hashearPassword(password);
   const { sequelize, Usuario } = require('../src/models');
   try {
-    await Usuario.sync(); // crea la tabla si el servidor todavía no la creó
     const existente = await Usuario.findOne({ where: { usuario: usuario.trim().toLowerCase() } });
     if (existente) {
       await existente.update({ password_hash, activo: true, rol: ROL_ADMINISTRADOR, ...(nombre ? { nombre } : {}) });

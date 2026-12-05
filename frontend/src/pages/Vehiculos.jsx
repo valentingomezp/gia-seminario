@@ -3,6 +3,7 @@ import { Trash2, PlusCircle, Edit, ChevronDown, ChevronRight } from 'lucide-reac
 import axios from 'axios';
 import { vehiculoService } from '../services/vehiculoService';
 import api from '../services/api';
+import { API_URL } from '../services/apiUrl';
 import { Aviso, ConfirmDialog, Dato, PageHeader, Patente } from '../components/ui';
 import FichaVehiculo from '../components/FichaVehiculo';
 import { normalizarPatente, validarDatosVehiculo } from '../utils/vehiculos';
@@ -227,7 +228,7 @@ function Vehiculos({ onVerOrden }) {
     setProcesando(true);
     setMensaje('');
     try {
-      const response = await axios.post('http://localhost:3000/api/vehiculos', { ...nuevoVehiculo, patente: normalizarPatente(nuevoVehiculo.patente) });
+      const response = await axios.post(`${API_URL}/vehiculos`, { ...nuevoVehiculo, patente: normalizarPatente(nuevoVehiculo.patente) });
       setMensaje(response.data.mensaje);
       setNuevoVehiculo({ patente: '', marca: '', modelo: '', anio: '', color: '', documento: '' });
       setModal(null);
@@ -299,7 +300,7 @@ function Vehiculos({ onVerOrden }) {
     setProcesando(true);
     setMensaje('');
     try {
-      const response = await axios.delete(`http://localhost:3000/api/vehiculos/${vehiculoAEliminar.id}`);
+      const response = await axios.delete(`${API_URL}/vehiculos/${vehiculoAEliminar.id}`);
       setMensaje(response.data.mensaje);
       cerrarDetalle();
       setRevision((actual) => actual + 1);

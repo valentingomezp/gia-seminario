@@ -12,7 +12,7 @@ const crypto = require('node:crypto');
 const D = require('./datos/datosDemo');
 
 const SEMILLA = 20261111;
-const TABLAS = ['historial_estados_ot', 'detalle_ot_repuestos', 'detalle_ot_servicios', 'ordenes_trabajo',
+const TABLAS = ['envios_correo', 'historial_estados_ot', 'detalle_ot_repuestos', 'detalle_ot_servicios', 'ordenes_trabajo',
   'detalle_repuestos_insumos', 'detalle_servicios', 'presupuestos', 'estados', 'solicitudes_incremento_stock',
   'historial_precios_repuestos', 'repuestos_insumos', 'repuestos_generales', 'servicios', 'vehiculos', 'clientes',
   'proveedores', 'configuracion_precios'];
@@ -318,8 +318,6 @@ const construir = () => {
 const ORDEN_INSERCION = ['configuracion_precios', 'proveedores', 'repuestos_generales', 'repuestos_insumos', 'historial_precios_repuestos', 'servicios',
   'estados', 'clientes', 'vehiculos', 'presupuestos', 'detalle_servicios', 'detalle_repuestos_insumos', 'ordenes_trabajo', 'detalle_ot_servicios',
   'detalle_ot_repuestos', 'historial_estados_ot'];
-const CON_SECUENCIA = ['repuestos_generales', 'historial_precios_repuestos', 'servicios', 'estados', 'clientes', 'vehiculos', 'presupuestos',
-  'detalle_servicios', 'detalle_repuestos_insumos', 'ordenes_trabajo', 'detalle_ot_servicios', 'detalle_ot_repuestos', 'historial_estados_ot'];
 
 const ejecutar = async (args = process.argv.slice(2)) => {
   const desconocidos = args.filter((a) => a !== '--reset');
@@ -333,17 +331,19 @@ const ejecutar = async (args = process.argv.slice(2)) => {
     const { datos } = construir();
     await sequelize.transaction(async (transaction) => {
       const q = (sql, opts = {}) => sequelize.query(sql, { transaction, ...opts });
-      const existentes = await q('SELECT table_name AS t FROM information_schema.tables WHERE table_schema = \'public\'', { type: QueryTypes.SELECT });
+      const existentes = await q('SELECT TABLE_NAME AS t FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()', { type: QueryTypes.SELECT });
       const nombres = new Set(existentes.map((x) => x.t));
       const faltan = ORDEN_INSERCION.filter((t) => !nombres.has(t));
-      if (faltan.length) throw new Error('Faltan tablas: ' + faltan.join(', ') + '. Levante el backend una vez (npm run dev) para crear el esquema.');
+      if (faltan.length) throw new Error('Faltan tablas: ' + faltan.join(', ') + '. Prepare el esquema con npm run db:prepare o importando migrations/001_esquema_mysql.sql en phpMyAdmin.');
       const presentes = TABLAS.filter((t) => nombres.has(t));
       if (reset) {
-        await q('TRUNCATE ' + presentes.map((t) => `"${t}"`).join(', ') + ' RESTART IDENTITY CASCADE');
+        // DELETE (no TRUNCATE) para que el vaciado sea parte de la transacción. TABLAS está en orden
+        // de dependencias (primero las hijas). No se tocan los usuarios ni los correos registrados.
+        for (const t of presentes) await q('DELETE FROM `' + t + '`');
       } else {
         for (const t of ['clientes', 'proveedores', 'servicios', 'presupuestos', 'repuestos_insumos']) {
-          const [{ n }] = await q(`SELECT COUNT(*)::int AS n FROM "${t}"`, { type: QueryTypes.SELECT });
-          if (n > 0) throw new Error(`La tabla ${t} ya tiene datos. Ejecute con --reset para vaciar la base y recargar la demo.`);
+          const [{ n }] = await q('SELECT COUNT(*) AS n FROM `' + t + '`', { type: QueryTypes.SELECT });
+          if (Number(n) > 0) throw new Error(`La tabla ${t} ya tiene datos. Ejecute con --reset para vaciar la base y recargar la demo.`);
         }
         await q('DELETE FROM configuracion_precios');
       }
@@ -352,9 +352,7 @@ const ejecutar = async (args = process.argv.slice(2)) => {
         const filas = datos[tabla];
         for (let i = 0; i < filas.length; i += 500) await qi.bulkInsert(tabla, filas.slice(i, i + 500), { transaction });
       }
-      for (const tabla of CON_SECUENCIA) {
-        await q(`SELECT setval(pg_get_serial_sequence('"${tabla}"', 'id'), GREATEST((SELECT COALESCE(MAX(id), 0) FROM "${tabla}"), 1), (SELECT COUNT(*) > 0 FROM "${tabla}"))`);
-      }
+      // En MySQL no hace falta ajustar secuencias: con ids explícitos, AUTO_INCREMENT sigue desde el mayor.
     });
     const resumen = Object.fromEntries(ORDEN_INSERCION.map((t) => [t, datos[t].length]));
     const cuenta = (lista, campo, ids) => Object.fromEntries(ids.map((e) => [e.nombre, lista.filter((x) => x[campo] === e.id).length]));
