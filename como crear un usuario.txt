@@ -1,0 +1,14 @@
+1) ABRIR UNA TERMINAL DENTRO DE LA CARPETA BACKEND
+2) EJECUTAR ESTE COMANDO
+
+npm run usuario:admin -- --usuario {nombre_usuario_para_logearse} --nombre {nombre}
+
+EJEMPLO:
+
+npm run usuario:admin -- --usuario admin --nombre "Dueño del taller"
+
+Cuando ejecutan ese comando, se les va a pedir colocar la contraseña 2 veces. La contraseña tiene que tener 8 caracteres.
+Una vez puesta la contraseña, se iniciaría sesión poniendo Usuario: admin Contraseña: (la que pusieron)
+
+
+

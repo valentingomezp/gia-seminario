@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- ?v=3: obliga a los navegadores a descartar el ícono viejo que tienen en caché.
+         El PNG va primero y el SVG último: los navegadores que entienden SVG usan ese, que se
+         adapta a pestañas claras u oscuras; el PNG queda para los que no (p. ej. Safari). -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <script>
+      (() => {
+        let tema = 'light';
+        try {
+          if (localStorage.getItem('elpalomo:tema') === 'dark') tema = 'dark';
+        } catch { /* Con almacenamiento bloqueado se conserva el modo claro. */ }
+        document.documentElement.dataset.theme = tema;
+        document.querySelector('meta[name="theme-color"]').content = tema === 'dark' ? '#191917' : '#FFFFFF';
+      })();
+    </script>
+    <title>El Palomo · Gestión del taller</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

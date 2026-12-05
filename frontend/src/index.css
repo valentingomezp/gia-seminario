@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-lienzo: 244 244 242;
+    --color-superposicion: 25 25 23;
+    --color-borde-control: 198 198 193;
+    --color-superficie-lateral: 220 220 216;
+    --color-contenido-fuerte: 39 39 36;
+    --color-contenido: 57 57 53;
+    --color-superficie: 255 255 255;
+    --color-contenido-apoyo: 76 76 71;
+    --color-contenido-marca-700: 163 26 37;
+    --color-contenido-titulo: 25 25 23;
+    --color-superficie-marca-600: 196 32 44;
+    --color-borde: 220 220 216;
+    --color-superficie-suave: 234 234 231;
+    --color-contenido-secundario: 101 101 95;
+    --color-borde-hover: 101 101 95;
+    --color-foco: 39 39 36;
+    --color-accion: 39 39 36;
+    --color-separador: 234 234 231;
+    --color-borde-exito-200: 167 243 208;
+    --color-superficie-exito-50: 236 253 245;
+    --color-contenido-exito-700: 4 120 87;
+    --color-contenido-tenue: 147 147 141;
+    --color-superficie-error-50: 254 242 242;
+    --color-contenido-error-700: 185 28 28;
+    --color-borde-error-200: 254 202 202;
+    --color-superficie-alerta-50: 255 251 235;
+    --color-contenido-alerta-800: 146 64 14;
+    --color-borde-alerta-200: 253 230 138;
+    --color-borde-destacado: 147 147 141;
+    --color-contenido-alerta-700: 180 83 9;
+    --color-borde-info-200: 185 208 230;
+    --color-superficie-info-50: 237 243 249;
+    --color-contenido-info-800: 20 61 102;
+    --color-superficie-alerta-100: 254 243 199;
+    --color-superficie-error-100: 254 226 226;
+    --color-superficie-exito-100: 209 250 229;
+    --color-contenido-info-700: 25 76 128;
+    --color-superficie-info-100: 217 230 242;
+    --color-borde-foco: 57 57 53;
+    --color-foco-suave: 198 198 193;
+    --color-accion-hover: 25 25 23;
+    --color-superficie-error-700: 185 28 28;
+    --color-superficie-error-800: 153 27 27;
+    --color-superficie-exito-700: 4 120 87;
+    --color-superficie-exito-800: 6 95 70;
+    --color-borde-marca-600: 196 32 44;
+    --color-contenido-exito-800: 6 95 70;
+    --color-contenido-error-800: 153 27 27;
+    --color-contenido-alerta-900: 120 53 15;
+    /* SCRUM-159: series de los gráficos (paleta validada para daltonismo, claro y oscuro) */
+    --grafico-venta: 37 125 224;
+    --grafico-costo: 244 114 48;
+    /* Porciones de los gráficos de torta (orden fijo, validado para daltonismo) */
+    --grafico-3: 0 184 148;
+    --grafico-4: 242 166 0;
+    --grafico-5: 238 127 172;
+    --grafico-6: 0 138 23;
+    --grafico-otros: 147 147 141;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --grafico-venta: 51 140 237;
+    --grafico-costo: 231 102 36;
+    --grafico-3: 0 168 136;
+    --grafico-4: 210 142 5;
+    --grafico-5: 226 77 139;
+    --grafico-6: 10 172 35;
+    --grafico-otros: 101 101 95;
+    --color-lienzo: 25 25 23;
+    --color-superposicion: 0 0 0;
+    --color-borde-control: 101 101 95;
+    --color-superficie-lateral: 39 39 36;
+    --color-contenido-fuerte: 234 234 231;
+    --color-contenido: 220 220 216;
+    --color-superficie: 39 39 36;
+    --color-contenido-apoyo: 205 205 198;
+    --color-contenido-marca-700: 253 164 175;
+    --color-contenido-titulo: 244 244 242;
+    --color-superficie-marca-600: 196 32 44;
+    --color-borde: 76 76 71;
+    --color-superficie-suave: 48 48 44;
+    --color-contenido-secundario: 189 189 181;
+    --color-borde-hover: 189 189 181;
+    --color-foco: 234 234 231;
+    --color-accion: 57 57 53;
+    --color-separador: 57 57 53;
+    --color-borde-exito-200: 4 120 87;
+    --color-superficie-exito-50: 2 44 34;
+    --color-contenido-exito-700: 110 231 183;
+    --color-contenido-tenue: 181 181 174;
+    --color-superficie-error-50: 69 10 10;
+    --color-contenido-error-700: 252 165 165;
+    --color-borde-error-200: 185 28 28;
+    --color-superficie-alerta-50: 69 26 3;
+    --color-contenido-alerta-800: 252 211 77;
+    --color-borde-alerta-200: 180 83 9;
+    --color-borde-destacado: 147 147 141;
+    --color-contenido-alerta-700: 252 211 77;
+    --color-borde-info-200: 29 78 216;
+    --color-superficie-info-50: 23 37 84;
+    --color-contenido-info-800: 147 197 253;
+    --color-superficie-alerta-100: 69 26 3;
+    --color-superficie-error-100: 69 10 10;
+    --color-superficie-exito-100: 2 44 34;
+    --color-contenido-info-700: 147 197 253;
+    --color-superficie-info-100: 23 37 84;
+    --color-borde-foco: 220 220 216;
+    --color-foco-suave: 147 147 141;
+    --color-accion-hover: 76 76 71;
+    --color-superficie-error-700: 185 28 28;
+    --color-superficie-error-800: 153 27 27;
+    --color-superficie-exito-700: 4 120 87;
+    --color-superficie-exito-800: 6 95 70;
+    --color-borde-marca-600: 251 113 133;
+    --color-contenido-exito-800: 110 231 183;
+    --color-contenido-error-800: 252 165 165;
+    --color-contenido-alerta-900: 252 211 77;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-lienzo font-sans text-contenido-fuerte antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3, h4 { @apply text-contenido-titulo; line-height: 1.2; }
+  :focus-visible { outline: 2px solid rgb(var(--color-foco)); outline-offset: 2px; }
+}
+
+@layer components {
+  /* Cartel de la fachada: panel blanco con moldura, donde va el logo. */
+  .cartel {
+    @apply rounded-sm border border-borde-control bg-superficie p-3;
+    box-shadow: inset 0 0 0 3px rgb(var(--color-superficie)), inset 0 0 0 4px rgb(var(--color-borde));
+  }
+
+  /* Página */
+  .pagina { @apply mx-auto w-full max-w-6xl pb-10; }
+  .pagina-titulo { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
+  .pagina-descripcion { @apply mt-1 max-w-2xl text-contenido-secundario; }
+  .panel { @apply rounded-xl border border-borde bg-superficie p-4 sm:p-6; }
+  .panel-titulo { @apply text-lg font-semibold; }
+  .form-angosto { @apply max-w-3xl; }
+
+  /* Formularios */
+  .label { @apply mb-1 block text-sm font-medium text-contenido; }
+  /* 16 px en mobile evita que iOS haga zoom al enfocar un campo. */
+  .field {
+    @apply block min-h-11 w-full rounded-lg border border-borde-control bg-superficie px-3 py-2 text-base text-contenido-titulo
+      placeholder:text-contenido-tenue focus:border-borde-foco focus:outline-none focus:ring-2 focus:ring-foco-suave
+      disabled:cursor-not-allowed disabled:bg-superficie-suave disabled:text-contenido-secundario sm:min-h-10 sm:text-sm;
+  }
+  .field-patente { @apply font-semibold uppercase tracking-wider placeholder:font-normal placeholder:normal-case placeholder:tracking-normal; }
+  .form-grid { @apply grid grid-cols-1 gap-4 md:grid-cols-2; }
+  .form-acciones { @apply flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end; }
+  .form-busqueda { @apply flex flex-col gap-3 sm:flex-row sm:items-end; }
+
+  /* Botones */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 text-sm font-semibold
+      transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 ring-offset-superficie
+      disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
+  }
+  .btn svg { @apply shrink-0; }
+  .btn-primary { @apply bg-accion text-white hover:bg-accion-hover; }
+  .btn-secondary { @apply border-borde-control bg-superficie text-contenido hover:bg-superficie-suave; }
+  .btn-danger { @apply bg-superficie-error-700 text-white hover:bg-superficie-error-800; }
+  .btn-danger-soft { @apply border-borde-error-200 bg-superficie text-contenido-error-700 hover:bg-superficie-error-50; }
+  .btn-success { @apply bg-superficie-exito-700 text-white hover:bg-superficie-exito-800; }
+  .btn-sm { @apply min-h-9 px-3 py-1.5 sm:min-h-9; }
+  .btn-icon { @apply min-h-9 w-9 px-0 py-0 sm:min-h-9; }
+  .btn-link { @apply inline-flex items-center gap-2 rounded text-sm font-semibold text-contenido-fuerte underline underline-offset-2 hover:text-contenido-titulo; }
+
+  /* Pestañas: en mobile se deslizan en vez de partirse en varias líneas. */
+  .tabs { @apply -mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-borde px-4 sm:mx-0 sm:px-0; scrollbar-width: none; }
+  .tab {
+    @apply -mb-px inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-transparent px-3 py-3 text-sm font-semibold text-contenido-secundario
+      transition-colors hover:text-contenido-fuerte focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foco;
+  }
+  .tab-activa { @apply border-borde-marca-600 text-contenido-titulo hover:text-contenido-titulo; }
+
+  /* Avisos y estados */
+  .aviso { @apply mb-5 flex items-start gap-3 rounded-lg border p-3 text-sm font-medium; }
+  .aviso-info { @apply border-borde-info-200 bg-superficie-info-50 text-contenido-info-800; }
+  .aviso-exito { @apply border-borde-exito-200 bg-superficie-exito-50 text-contenido-exito-800; }
+  .aviso-error { @apply border-borde-error-200 bg-superficie-error-50 text-contenido-error-800; }
+  .aviso-alerta { @apply border-borde-alerta-200 bg-superficie-alerta-50 text-contenido-alerta-900; }
+  .badge { @apply inline-block whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-semibold; }
+  .vacio { @apply py-8 text-center text-sm text-contenido-secundario; }
+
+  /* Datos de solo lectura */
+  .dato-etiqueta { @apply block text-sm text-contenido-secundario; }
+  .dato-valor { @apply block break-words font-medium text-contenido-titulo; }
+  .datos-grid { @apply grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3; }
+
+  /* Resumen de stock */
+  .resumen { @apply rounded-xl border border-borde bg-superficie p-4 text-sm text-contenido-apoyo; }
+  .resumen strong { @apply block text-3xl font-bold leading-tight; }
+
+  /* Patente: franja azul y chapa blanca, como la del vehículo. */
+  .patente {
+    @apply inline-flex flex-col overflow-hidden rounded border border-slate-800 bg-white text-center align-middle;
+  }
+  .patente::before { content: ""; @apply block h-1 bg-blue-600; }
+  .patente > span { @apply whitespace-nowrap px-2 py-0.5 text-sm font-bold uppercase leading-tight tracking-wider text-slate-900; }
+
+  /* Diálogos: hoja inferior en mobile, ventana centrada en desktop. */
+  .modal-fondo { @apply fixed inset-0 z-50 flex items-end justify-center bg-superposicion/50 sm:items-center sm:p-4; }
+  .modal {
+    @apply max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-superficie p-5 shadow-xl sm:rounded-2xl sm:p-6;
+  }
+  .modal-titulo { @apply text-lg font-bold; }
+
+  /* Tablas */
+  .tabla { @apply w-full text-left text-sm; }
+  .tabla th { @apply whitespace-nowrap border-b border-borde px-3 py-2.5 font-semibold text-contenido-secundario; }
+  .tabla td { @apply border-b border-separador px-3 py-3 align-top; }
+  .tabla tbody tr:last-child td { @apply border-b-0; }
+  .tabla tbody tr:hover { @apply bg-lienzo; }
+}
+
+/* En pantallas chicas cada fila de la tabla se lee como una tarjeta (en papel se imprime como tabla). */
+@media screen and (max-width: 767.98px) {
+  .tabla-cards thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .tabla-cards, .tabla-cards tbody, .tabla-cards tr { display: block; width: 100%; }
+  .tabla-cards tr {
+    margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; background: rgb(var(--color-superficie));
+    border: 1px solid rgb(var(--color-borde)); border-radius: 0.75rem;
+  }
+  .tabla-cards tr:last-child { margin-bottom: 0; }
+  .tabla.tabla-cards td {
+    display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 0.75rem;
+    width: 100%; max-width: none; padding: 0.5rem 0; text-align: left; white-space: normal;
+    border-bottom: 1px solid rgb(var(--color-separador));
+  }
+  .tabla.tabla-cards td > * { grid-column: 2; justify-self: start; }
+  .tabla.tabla-cards td::before {
+    content: attr(data-label); grid-column: 1; grid-row: 1 / span 8; color: rgb(var(--color-contenido-secundario));
+  }
+  .tabla.tabla-cards td:not([data-label]) { display: block; }
+  .tabla.tabla-cards td:not([data-label])::before { content: none; }
+  .tabla.tabla-cards tr td:last-child { border-bottom: 0; }
+}
+
+/* Solo durante un cambio de tema: no altera los efectos habituales ni la carga inicial. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-transition] *,
+  :root[data-theme-transition] *::before,
+  :root[data-theme-transition] *::after,
+  :root[data-theme-transition] input::placeholder,
+  :root[data-theme-transition] textarea::placeholder {
+    transition-property: background-color, color, border-color, outline-color, text-decoration-color;
+    transition-duration: 250ms;
+    transition-timing-function: ease;
+    transition-delay: 0ms;
+  }
+
+  /* Los anillos de foco y la moldura del logo también dependen de los colores del tema. */
+  :root[data-theme-transition] :is(.field, .btn, .cartel, [class*="ring-"]) {
+    transition-property: background-color, color, border-color, outline-color, text-decoration-color, box-shadow;
+  }
+
+  /* Conservar el desplazamiento propio del menú lateral, además de coordinar sus colores. */
+  :root[data-theme-transition] .transition-transform {
+    transition-property: transform, background-color, color, border-color;
+    transition-duration: 200ms, 250ms, 250ms, 250ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1), ease, ease, ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* SCRUM-27: impresión / PDF del reporte de costos. Horizontal porque la tabla tiene muchas columnas. */
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: #fff; }
+  .tabla tr { break-inside: avoid; }
+  .tabla thead { display: table-header-group; } /* repite los títulos en cada hoja */
+  .panel { border-color: rgb(var(--color-borde)); break-inside: avoid-page; }
+}

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="749" viewBox="0 0 772 749">
+<title>Estructura de la base de datos (2/2): catálogo, stock y precios</title>
+<style>
+  text { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 13px; fill: #000; }
+  .tabla rect { fill: #fff; stroke: #000; stroke-width: 1.2; }
+  .tabla line { stroke: #000; stroke-width: 1; }
+  .nombre, .pk { font-weight: bold; }
+  .clave { font-size: 12px; }
+  .titulo { font-size: 16px; font-weight: bold; }
+  .area { font-size: 13px; font-weight: bold; fill: #555; }
+  .notas { fill: #fff; stroke: #000; stroke-width: 1; }
+  .nota-titulo { font-weight: bold; }
+  .nota { font-size: 12px; }
+  .pie { font-size: 11px; fill: #555; }
+</style>
+<rect width="100%" height="100%" fill="#fff" />
+<text x="24" y="36" class="titulo">Estructura de la base de datos (2/2): catálogo, stock y precios</text>
+<text x="24" y="68" class="area">Repuestos e insumos</text>
+<g class="tabla">
+<rect x="24" y="82" width="269" height="268" />
+<text x="158.5" y="100" class="nombre" text-anchor="middle">repuestos_insumos</text>
+<line x1="24" y1="108" x2="293" y2="108" />
+<line x1="74" y1="108" x2="74" y2="350" />
+<text x="31" y="124" class="clave">PK</text>
+<text x="83" y="124" class="pk">codigo</text>
+<text x="31" y="142" class="clave">PK, FK</text>
+<text x="83" y="142" class="pk">cuit_proveedor</text>
+<text x="31" y="160" class="clave">FK</text>
+<text x="83" y="160">repuesto_general_id</text>
+<text x="31" y="178" class="clave"></text>
+<text x="83" y="178">marca</text>
+<text x="31" y="196" class="clave"></text>
+<text x="83" y="196">descripcion</text>
+<text x="31" y="214" class="clave"></text>
+<text x="83" y="214">es_fraccionable</text>
+<text x="31" y="232" class="clave"></text>
+<text x="83" y="232">unidad_medida</text>
+<text x="31" y="250" class="clave"></text>
+<text x="83" y="250">stock_actual</text>
+<text x="31" y="268" class="clave"></text>
+<text x="83" y="268">stock_minimo</text>
+<text x="31" y="286" class="clave"></text>
+<text x="83" y="286">precio_costo_unidad</text>
+<text x="31" y="304" class="clave"></text>
+<text x="83" y="304">precio_venta_unidad</text>
+<text x="31" y="322" class="clave"></text>
+<text x="83" y="322">fecha_actualizacion_precios</text>
+<text x="31" y="340" class="clave"></text>
+<text x="83" y="340">activo</text>
+</g>
+<g class="tabla">
+<rect x="24" y="372" width="269" height="88" />
+<text x="158.5" y="390" class="nombre" text-anchor="middle">repuestos_generales</text>
+<line x1="24" y1="398" x2="293" y2="398" />
+<line x1="74" y1="398" x2="74" y2="460" />
+<text x="31" y="414" class="clave">PK</text>
+<text x="83" y="414" class="pk">id</text>
+<text x="31" y="432" class="clave"></text>
+<text x="83" y="432">nombre</text>
+<text x="31" y="450" class="clave"></text>
+<text x="83" y="450">activo</text>
+</g>
+<text x="315" y="68" class="area">Proveedores y servicios</text>
+<g class="tabla">
+<rect x="315" y="82" width="164" height="142" />
+<text x="397" y="100" class="nombre" text-anchor="middle">proveedores</text>
+<line x1="315" y1="108" x2="479" y2="108" />
+<line x1="365" y1="108" x2="365" y2="224" />
+<text x="322" y="124" class="clave">PK</text>
+<text x="374" y="124" class="pk">cuit</text>
+<text x="322" y="142" class="clave"></text>
+<text x="374" y="142">razon_social</text>
+<text x="322" y="160" class="clave"></text>
+<text x="374" y="160">telefono</text>
+<text x="322" y="178" class="clave"></text>
+<text x="374" y="178">email</text>
+<text x="322" y="196" class="clave"></text>
+<text x="374" y="196">direccion</text>
+<text x="322" y="214" class="clave"></text>
+<text x="374" y="214">activo</text>
+</g>
+<g class="tabla">
+<rect x="315" y="246" width="164" height="124" />
+<text x="397" y="264" class="nombre" text-anchor="middle">servicios</text>
+<line x1="315" y1="272" x2="479" y2="272" />
+<line x1="365" y1="272" x2="365" y2="370" />
+<text x="322" y="288" class="clave">PK</text>
+<text x="374" y="288" class="pk">id</text>
+<text x="322" y="306" class="clave"></text>
+<text x="374" y="306">nombre</text>
+<text x="322" y="324" class="clave"></text>
+<text x="374" y="324">descripcion</text>
+<text x="322" y="342" class="clave"></text>
+<text x="374" y="342">precio_base</text>
+<text x="322" y="360" class="clave"></text>
+<text x="374" y="360">activo</text>
+</g>
+<text x="501" y="68" class="area">Precios y stock</text>
+<g class="tabla">
+<rect x="501" y="82" width="246" height="178" />
+<text x="624" y="100" class="nombre" text-anchor="middle">historial_precios_repuestos</text>
+<line x1="501" y1="108" x2="747" y2="108" />
+<line x1="551" y1="108" x2="551" y2="260" />
+<text x="508" y="124" class="clave">PK</text>
+<text x="560" y="124" class="pk">id</text>
+<text x="508" y="142" class="clave">FK</text>
+<text x="560" y="142">codigo</text>
+<text x="508" y="160" class="clave">FK</text>
+<text x="560" y="160">cuit_proveedor</text>
+<text x="508" y="178" class="clave"></text>
+<text x="560" y="178">costo_anterior</text>
+<text x="508" y="196" class="clave"></text>
+<text x="560" y="196">costo_nuevo</text>
+<text x="508" y="214" class="clave"></text>
+<text x="560" y="214">venta_anterior</text>
+<text x="508" y="232" class="clave"></text>
+<text x="560" y="232">venta_nueva</text>
+<text x="508" y="250" class="clave"></text>
+<text x="560" y="250">fecha_actualizacion</text>
+</g>
+<g class="tabla">
+<rect x="501" y="282" width="246" height="124" />
+<text x="624" y="300" class="nombre" text-anchor="middle">solicitudes_incremento_stock</text>
+<line x1="501" y1="308" x2="747" y2="308" />
+<line x1="551" y1="308" x2="551" y2="406" />
+<text x="508" y="324" class="clave">PK</text>
+<text x="560" y="324" class="pk">solicitud_id</text>
+<text x="508" y="342" class="clave">FK</text>
+<text x="560" y="342">codigo</text>
+<text x="508" y="360" class="clave">FK</text>
+<text x="560" y="360">cuit_proveedor</text>
+<text x="508" y="378" class="clave"></text>
+<text x="560" y="378">cantidad</text>
+<text x="508" y="396" class="clave"></text>
+<text x="560" y="396">stock_resultante</text>
+</g>
+<g class="tabla">
+<rect x="501" y="428" width="246" height="70" />
+<text x="624" y="446" class="nombre" text-anchor="middle">configuracion_precios</text>
+<line x1="501" y1="454" x2="747" y2="454" />
+<line x1="551" y1="454" x2="551" y2="498" />
+<text x="508" y="470" class="clave">PK</text>
+<text x="560" y="470" class="pk">id</text>
+<text x="508" y="488" class="clave"></text>
+<text x="560" y="488">porcentaje_recargo</text>
+</g>
+<rect x="24" y="520" width="724" height="187" class="notas" />
+<text x="36" y="541" class="nota-titulo">Referencias</text>
+<text x="36" y="561" class="nota">• PK = clave primaria · FK = clave foránea.</text>
+<text x="36" y="578" class="nota">• Todas las tablas tienen además created_at y updated_at, salvo historial_precios_repuestos,</text>
+<text x="36" y="595" class="nota">   solicitudes_incremento_stock y configuracion_precios.</text>
+<text x="36" y="612" class="nota">• detalle_repuestos_insumos y detalle_ot_repuestos guardan codigo_repuesto y cuit_proveedor sin FK: son una</text>
+<text x="36" y="629" class="nota">   copia del artículo, para que el presupuesto o la OT no cambien si el artículo se modifica.</text>
+<text x="36" y="646" class="nota">• repuestos_insumos tiene clave primaria compuesta (codigo, cuit_proveedor); historial_precios_repuestos y</text>
+<text x="36" y="663" class="nota">   solicitudes_incremento_stock la referencian con una FK compuesta.</text>
+<text x="36" y="680" class="nota">• configuracion_precios tiene una sola fila (id = 1). La sesión de usuario no se guarda en la base (token</text>
+<text x="36" y="697" class="nota">   firmado).</text>
+<text x="24" y="737" class="pie">GIA - Gestión Integral Automotriz · PostgreSQL · Según backend/migrations al 22/11/2026</text>
+</svg>

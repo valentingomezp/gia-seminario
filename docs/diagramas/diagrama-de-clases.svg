@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1625" height="1440" viewBox="0 0 1625 1440">
+<title>Diagrama de clases - GIA Gestión Integral Automotriz</title>
+<defs>
+  <marker id="flecha" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#000" stroke-width="1.2" />
+  </marker>
+  <marker id="flecha-inicio" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#000" stroke-width="1.2" />
+  </marker>
+  <marker id="rombo-lleno" viewBox="0 0 18 10" refX="17" refY="5" markerWidth="18" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M 1 5 L 9 1 L 17 5 L 9 9 Z" fill="#000" stroke="#000" />
+  </marker>
+  <marker id="rombo-vacio" viewBox="0 0 18 10" refX="17" refY="5" markerWidth="18" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M 1 5 L 9 1 L 17 5 L 9 9 Z" fill="#fff" stroke="#000" />
+  </marker>
+</defs>
+<style>
+  text { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 12px; fill: #000; }
+  .clase rect { fill: #fff; stroke: #000; stroke-width: 1.2; }
+  .clase line { stroke: #000; stroke-width: 1; }
+  .nombre { font-weight: bold; }
+  .relacion { fill: none; stroke: #000; stroke-width: 1.1; }
+  .mult, .rol { font-size: 11px; }
+  .rol { font-style: italic; fill: #222; }
+  .nota path { fill: #fff; stroke: #000; stroke-width: 1; }
+  .nota-titulo { font-weight: bold; font-size: 11px; }
+  .nota-texto { font-size: 11px; }
+  .ancla { fill: none; stroke: #000; stroke-width: 1; stroke-dasharray: 4 3; }
+</style>
+
+<rect width="100%" height="100%" fill="#fff" />
+<g transform="translate(0 60)">
+<path class="relacion" d="M 290 90 L 200 90" marker-start="url(#rombo-lleno)" />
+<text x="270" y="85" class="mult" text-anchor="end">1</text>
+<text x="206" y="85" class="mult" text-anchor="start">0..*</text>
+<text x="245" y="104" class="rol" text-anchor="middle">+presupuesto</text>
+<path class="relacion" d="M 290 320 L 200 320" marker-start="url(#rombo-lleno)" />
+<text x="270" y="315" class="mult" text-anchor="end">1</text>
+<text x="206" y="315" class="mult" text-anchor="start">0..*</text>
+<text x="245" y="334" class="rol" text-anchor="middle">+presupuesto</text>
+<path class="relacion" d="M 486 80 L 590 80" marker-end="url(#flecha)" />
+<text x="492" y="75" class="mult" text-anchor="start">0..*</text>
+<text x="584" y="75" class="mult" text-anchor="end">1</text>
+<text x="538" y="94" class="rol" text-anchor="middle">+cliente</text>
+<path class="relacion" d="M 486 318 L 590 318" marker-end="url(#flecha)" />
+<text x="492" y="313" class="mult" text-anchor="start">0..*</text>
+<text x="584" y="313" class="mult" text-anchor="end">1</text>
+<text x="538" y="332" class="rol" text-anchor="middle">+vehiculo</text>
+<path class="relacion" d="M 420 335 L 420 620 L 560 620" marker-end="url(#flecha)" />
+<text x="425" y="350" class="mult">0..*</text>
+<text x="554" y="615" class="mult" text-anchor="end">1</text>
+<text x="425" y="481.5" class="rol">+estado</text>
+<path class="relacion" d="M 440 40 L 440 20 L 900 20 L 900 40" />
+<text x="445" y="32" class="mult">1</text>
+<text x="905" y="32" class="mult">0..1</text>
+<text x="670" y="15" class="rol" text-anchor="middle">+presupuesto</text>
+<path class="relacion" d="M 650 215 L 650 300" />
+<text x="655" y="230" class="mult">1</text>
+<text x="655" y="292" class="mult">0..*</text>
+<text x="655" y="261.5" class="rol">+cliente</text>
+<path class="relacion" d="M 820 80 L 710 80" marker-end="url(#flecha)" />
+<text x="814" y="75" class="mult" text-anchor="end">0..*</text>
+<text x="716" y="75" class="mult" text-anchor="start">1</text>
+<text x="765" y="94" class="rol" text-anchor="middle">+cliente</text>
+<path class="relacion" d="M 820 310 L 710 310" marker-end="url(#flecha)" />
+<text x="814" y="305" class="mult" text-anchor="end">0..*</text>
+<text x="716" y="305" class="mult" text-anchor="start">1</text>
+<text x="765" y="324" class="rol" text-anchor="middle">+vehiculo</text>
+<path class="relacion" d="M 840 320 L 840 600 L 736 600" marker-end="url(#flecha)" />
+<text x="845" y="335" class="mult">0..*</text>
+<text x="742" y="595" class="mult" text-anchor="start">1</text>
+<text x="788" y="614" class="rol" text-anchor="middle">+estado</text>
+<path class="relacion" d="M 915 320 L 915 420" marker-start="url(#rombo-lleno)" />
+<text x="923" y="349" class="mult">1</text>
+<text x="920" y="412" class="mult">1..*</text>
+<text x="920" y="374" class="rol">+ordenDeTrabajo</text>
+<path class="relacion" d="M 885 505 L 885 650 L 736 650" marker-end="url(#flecha)" />
+<text x="890" y="520" class="mult">0..*</text>
+<text x="742" y="645" class="mult" text-anchor="start">1</text>
+<text x="810.5" y="645" class="rol" text-anchor="middle">+estadoNuevo</text>
+<path class="relacion" d="M 950 505 L 950 700 L 736 700" marker-end="url(#flecha)" />
+<text x="955" y="520" class="mult">0..*</text>
+<text x="742" y="695" class="mult" text-anchor="start">0..1</text>
+<text x="843" y="695" class="rol" text-anchor="middle">+estadoAnterior</text>
+<path class="relacion" d="M 1009 90 L 1120 90" marker-start="url(#rombo-lleno)" />
+<text x="1029" y="85" class="mult" text-anchor="start">1</text>
+<text x="1114" y="85" class="mult" text-anchor="end">0..*</text>
+<text x="1064.5" y="104" class="rol" text-anchor="middle">+ordenDeTrabajo</text>
+<path class="relacion" d="M 1009 305 L 1120 305" marker-start="url(#rombo-lleno)" />
+<text x="1029" y="300" class="mult" text-anchor="start">1</text>
+<text x="1114" y="300" class="mult" text-anchor="end">0..*</text>
+<text x="1064.5" y="319" class="rol" text-anchor="middle">+ordenDeTrabajo</text>
+<path class="relacion" d="M 30 120 L 14 120 L 14 880 L 30 880" marker-end="url(#flecha)" />
+<text x="24" y="115" class="mult" text-anchor="end">0..*</text>
+<text x="24" y="875" class="mult" text-anchor="end">1</text>
+<text x="19" y="504" class="rol">+servicio</text>
+<path class="relacion" d="M 1290 130 L 1320 130 L 1320 770 L 90 770 L 90 820" marker-end="url(#flecha)" />
+<text x="1296" y="125" class="mult" text-anchor="start">0..*</text>
+<text x="95" y="812" class="mult">1</text>
+<text x="330" y="765" class="rol" text-anchor="middle">+servicio</text>
+<path class="relacion" d="M 120 445 L 120 790 L 560 790 L 560 820" marker-end="url(#flecha)" />
+<text x="125" y="460" class="mult">0..*</text>
+<text x="565" y="812" class="mult">1</text>
+<text x="300" y="804" class="rol" text-anchor="middle">+repuestoInsumo</text>
+<path class="relacion" d="M 1180 490 L 1180 750 L 670 750 L 670 820" marker-end="url(#flecha)" />
+<text x="1185" y="505" class="mult">0..*</text>
+<text x="675" y="812" class="mult">1</text>
+<text x="925" y="745" class="rol" text-anchor="middle">+repuestoInsumo</text>
+<path class="relacion" d="M 420 925 L 540 925" marker-start="url(#rombo-vacio)" />
+<text x="440" y="920" class="mult" text-anchor="start">0..1</text>
+<text x="534" y="920" class="mult" text-anchor="end">0..*</text>
+<text x="480" y="939" class="rol" text-anchor="middle">+repuestoGeneral</text>
+<path class="relacion" d="M 723 950 L 840 950" marker-end="url(#flecha)" />
+<text x="729" y="945" class="mult" text-anchor="start">0..*</text>
+<text x="834" y="945" class="mult" text-anchor="end">1</text>
+<text x="781.5" y="964" class="rol" text-anchor="middle">+proveedor</text>
+<path class="relacion" d="M 560 1115 L 560 1200" marker-start="url(#rombo-lleno)" />
+<text x="568" y="1144" class="mult">1</text>
+<text x="565" y="1192" class="mult">0..*</text>
+<text x="555" y="1161.5" class="rol" text-anchor="end">+repuestoInsumo</text>
+<path class="relacion" d="M 680 1115 L 680 1200" marker-end="url(#flecha)" stroke-dasharray="6 4" />
+
+
+<text x="685" y="1161.5" class="rol">«usa»</text>
+<path class="relacion" d="M 1450 215 L 1450 290" marker-start="url(#rombo-lleno)" />
+<text x="1458" y="244" class="mult">1</text>
+<text x="1455" y="282" class="mult">0..*</text>
+<text x="1455" y="256.5" class="rol">+usuario</text>
+<path class="relacion" d="M 1410 40 L 1410 -40 L 330 -40 L 330 40" marker-start="url(#flecha-inicio)" />
+<text x="1415" y="32" class="mult">1</text>
+<text x="335" y="32" class="mult">0..*</text>
+<text x="700" y="-45" class="rol" text-anchor="middle">+usuario</text>
+<path class="relacion" d="M 1440 40 L 1440 -16 L 980 -16 L 980 40" marker-start="url(#flecha-inicio)" />
+<text x="1445" y="32" class="mult">1</text>
+<text x="985" y="32" class="mult">0..*</text>
+<text x="1210" y="-21" class="rol" text-anchor="middle">+usuario</text>
+<path class="relacion" d="M 1380 200 L 1345 200 L 1345 525 L 1000 525 L 1000 470 L 975 470" marker-start="url(#flecha-inicio)" />
+<text x="1374" y="195" class="mult" text-anchor="end">1</text>
+<text x="981" y="465" class="mult" text-anchor="start">0..*</text>
+<text x="1250" y="539" class="rol" text-anchor="middle">+usuario</text>
+<g class="clase" id="Cliente">
+<rect x="590" y="40" width="120" height="175" />
+<text x="650" y="56" class="nombre" text-anchor="middle">Cliente</text>
+<line x1="590" y1="64" x2="710" y2="64" />
+<text x="598" y="77">+documento</text>
+<text x="598" y="92">+nombre</text>
+<text x="598" y="107">+apellido</text>
+<text x="598" y="122">+telefono</text>
+<text x="598" y="137">+email</text>
+<text x="598" y="152">+activo</text>
+<line x1="590" y1="162" x2="710" y2="162" />
+<text x="598" y="175">+new()</text>
+<text x="598" y="190">+modificar()</text>
+<text x="598" y="205">+darDeBaja()</text>
+</g>
+<g class="clase" id="Vehiculo">
+<rect x="590" y="300" width="120" height="205" />
+<text x="650" y="316" class="nombre" text-anchor="middle">Vehiculo</text>
+<line x1="590" y1="324" x2="710" y2="324" />
+<text x="598" y="337">+patente</text>
+<text x="598" y="352">+marca</text>
+<text x="598" y="367">+modelo</text>
+<text x="598" y="382">+anio</text>
+<text x="598" y="397">+color</text>
+<text x="598" y="412">+activo</text>
+<line x1="590" y1="422" x2="710" y2="422" />
+<text x="598" y="435">+new()</text>
+<text x="598" y="450">+modificar()</text>
+<text x="598" y="465">+darDeBaja()</text>
+<text x="598" y="480">+sosDeCliente()</text>
+<text x="598" y="495">+obtenerFicha()</text>
+</g>
+<g class="clase" id="Presupuesto">
+<rect x="290" y="40" width="196" height="295" />
+<text x="388" y="56" class="nombre" text-anchor="middle">Presupuesto</text>
+<line x1="290" y1="64" x2="486" y2="64" />
+<text x="298" y="77">+nro</text>
+<text x="298" y="92">+motivo</text>
+<text x="298" y="107">+diagnostico</text>
+<text x="298" y="122">+fechaHoraInicio</text>
+<text x="298" y="137">+fechaVigencia</text>
+<text x="298" y="152">+kilometraje</text>
+<text x="298" y="167">+nivelCombustible</text>
+<text x="298" y="182">+estadoVisual</text>
+<line x1="290" y1="192" x2="486" y2="192" />
+<text x="298" y="205">+registrarIngreso()</text>
+<text x="298" y="220">+registrarRevision()</text>
+<text x="298" y="235">+emitir()</text>
+<text x="298" y="250">+aprobar()</text>
+<text x="298" y="265">+rechazar()</text>
+<text x="298" y="280">+verificarVencimiento()</text>
+<text x="298" y="295">+calcularSubtotalServicios()</text>
+<text x="298" y="310">+calcularSubtotalRepInsumo()</text>
+<text x="298" y="325">+calcularTotal()</text>
+</g>
+<g class="clase" id="DetalleServicio">
+<rect x="30" y="40" width="170" height="160" />
+<text x="115" y="56" class="nombre" text-anchor="middle">DetalleServicio</text>
+<line x1="30" y1="64" x2="200" y2="64" />
+<text x="38" y="77">+nroItem</text>
+<text x="38" y="92">+nombre</text>
+<text x="38" y="107">+cantidad</text>
+<text x="38" y="122">+precioUnitarioHistorico</text>
+<text x="38" y="137">+recargoDescuento</text>
+<text x="38" y="152">+subtotal</text>
+<line x1="30" y1="162" x2="200" y2="162" />
+<text x="38" y="175">+new()</text>
+<text x="38" y="190">+calcularSubtotal()</text>
+</g>
+<g class="clase" id="DetalleRepInsumo">
+<rect x="30" y="300" width="170" height="145" />
+<text x="115" y="316" class="nombre" text-anchor="middle">DetalleRepInsumo</text>
+<line x1="30" y1="324" x2="200" y2="324" />
+<text x="38" y="337">+nroItem</text>
+<text x="38" y="352">+descripcion</text>
+<text x="38" y="367">+cantidad</text>
+<text x="38" y="382">+precioUnitarioHistorico</text>
+<text x="38" y="397">+subtotal</text>
+<line x1="30" y1="407" x2="200" y2="407" />
+<text x="38" y="420">+new()</text>
+<text x="38" y="435">+calcularSubtotal()</text>
+</g>
+<g class="clase" id="OrdenDeTrabajo">
+<rect x="820" y="40" width="189" height="280" />
+<text x="914.5" y="56" class="nombre" text-anchor="middle">OrdenDeTrabajo</text>
+<line x1="820" y1="64" x2="1009" y2="64" />
+<text x="828" y="77">+nro</text>
+<text x="828" y="92">+observaciones</text>
+<text x="828" y="107">+fechaHoraGeneracion</text>
+<text x="828" y="122">+fechaHoraInicioTrabajo</text>
+<text x="828" y="137">+fechaHoraCierre</text>
+<text x="828" y="152">+fechaHoraEntrega</text>
+<text x="828" y="167">+stockDevuelto</text>
+<line x1="820" y1="177" x2="1009" y2="177" />
+<text x="828" y="190">+generar()</text>
+<text x="828" y="205">+iniciar()</text>
+<text x="828" y="220">+ponerEnEspera()</text>
+<text x="828" y="235">+reanudar()</text>
+<text x="828" y="250">+finalizarYEntregar()</text>
+<text x="828" y="265">+cancelar()</text>
+<text x="828" y="280">+agregarServicioAdicional()</text>
+<text x="828" y="295">+agregarRepuestoAdicional()</text>
+<text x="828" y="310">+calcularTotal()</text>
+</g>
+<g class="clase" id="DetalleOTServicio">
+<rect x="1120" y="40" width="170" height="175" />
+<text x="1205" y="56" class="nombre" text-anchor="middle">DetalleOTServicio</text>
+<line x1="1120" y1="64" x2="1290" y2="64" />
+<text x="1128" y="77">+nroItem</text>
+<text x="1128" y="92">+nombre</text>
+<text x="1128" y="107">+cantidad</text>
+<text x="1128" y="122">+precioUnitarioHistorico</text>
+<text x="1128" y="137">+recargoDescuento</text>
+<text x="1128" y="152">+subtotal</text>
+<text x="1128" y="167">+esAdicional</text>
+<line x1="1120" y1="177" x2="1290" y2="177" />
+<text x="1128" y="190">+new()</text>
+<text x="1128" y="205">+calcularSubtotal()</text>
+</g>
+<g class="clase" id="DetalleOTRepInsumo">
+<rect x="1120" y="300" width="170" height="190" />
+<text x="1205" y="316" class="nombre" text-anchor="middle">DetalleOTRepInsumo</text>
+<line x1="1120" y1="324" x2="1290" y2="324" />
+<text x="1128" y="337">+nroItem</text>
+<text x="1128" y="352">+descripcion</text>
+<text x="1128" y="367">+cantidad</text>
+<text x="1128" y="382">+precioUnitarioHistorico</text>
+<text x="1128" y="397">+subtotal</text>
+<text x="1128" y="412">+esAdicional</text>
+<text x="1128" y="427">+stockDescontado</text>
+<line x1="1120" y1="437" x2="1290" y2="437" />
+<text x="1128" y="450">+new()</text>
+<text x="1128" y="465">+calcularSubtotal()</text>
+<text x="1128" y="480">+descontarStock()</text>
+</g>
+<g class="clase" id="CEOrdenDeTrabajo">
+<rect x="855" y="420" width="120" height="85" />
+<text x="915" y="436" class="nombre" text-anchor="middle">CEOrdenDeTrabajo</text>
+<line x1="855" y1="444" x2="975" y2="444" />
+<text x="863" y="457">+fechaHora</text>
+<text x="863" y="472">+observacion</text>
+<line x1="855" y1="482" x2="975" y2="482" />
+<text x="863" y="495">+new()</text>
+</g>
+<g class="clase" id="Estado">
+<rect x="560" y="580" width="176" height="145" />
+<text x="648" y="596" class="nombre" text-anchor="middle">Estado</text>
+<line x1="560" y1="604" x2="736" y2="604" />
+<text x="568" y="617">+nombre</text>
+<text x="568" y="632">+ambito</text>
+<text x="568" y="647">+descripcion</text>
+<line x1="560" y1="657" x2="736" y2="657" />
+<text x="568" y="670">+new()</text>
+<text x="568" y="685">+sosDeOT()</text>
+<text x="568" y="700">+sosDePresupuesto()</text>
+<text x="568" y="715">+transicionesPermitidas()</text>
+</g>
+<g class="clase" id="Servicio">
+<rect x="30" y="820" width="120" height="145" />
+<text x="90" y="836" class="nombre" text-anchor="middle">Servicio</text>
+<line x1="30" y1="844" x2="150" y2="844" />
+<text x="38" y="857">+nombre</text>
+<text x="38" y="872">+descripcion</text>
+<text x="38" y="887">+precioBase</text>
+<text x="38" y="902">+activo</text>
+<line x1="30" y1="912" x2="150" y2="912" />
+<text x="38" y="925">+new()</text>
+<text x="38" y="940">+modificar()</text>
+<text x="38" y="955">+darDeBaja()</text>
+</g>
+<g class="clase" id="RepuestoGeneral">
+<rect x="250" y="880" width="170" height="100" />
+<text x="335" y="896" class="nombre" text-anchor="middle">RepuestoGeneral</text>
+<line x1="250" y1="904" x2="420" y2="904" />
+<text x="258" y="917">+nombre</text>
+<text x="258" y="932">+activo</text>
+<line x1="250" y1="942" x2="420" y2="942" />
+<text x="258" y="955">+new()</text>
+<text x="258" y="970">+calcularEstadoGeneral()</text>
+</g>
+<g class="clase" id="RepuestoInsumo">
+<rect x="540" y="820" width="183" height="295" />
+<text x="631.5" y="836" class="nombre" text-anchor="middle">RepuestoInsumo</text>
+<line x1="540" y1="844" x2="723" y2="844" />
+<text x="548" y="857">+codigo</text>
+<text x="548" y="872">+marca</text>
+<text x="548" y="887">+descripcion</text>
+<text x="548" y="902">+esFraccionable</text>
+<text x="548" y="917">+unidadMedida</text>
+<text x="548" y="932">+stockActual</text>
+<text x="548" y="947">+stockMinimo</text>
+<text x="548" y="962">+precioCosto</text>
+<text x="548" y="977">+precioVenta</text>
+<text x="548" y="992">+fechaActualizacionPrecios</text>
+<text x="548" y="1007">+activo</text>
+<line x1="540" y1="1017" x2="723" y2="1017" />
+<text x="548" y="1030">+new()</text>
+<text x="548" y="1045">+modificar()</text>
+<text x="548" y="1060">+darDeBaja()</text>
+<text x="548" y="1075">+actualizarPrecios()</text>
+<text x="548" y="1090">+registrarIngresoStock()</text>
+<text x="548" y="1105">+calcularEstadoStock()</text>
+</g>
+<g class="clase" id="HistorialPrecioRepuesto">
+<rect x="420" y="1200" width="164" height="145" />
+<text x="502" y="1216" class="nombre" text-anchor="middle">HistorialPrecioRepuesto</text>
+<line x1="420" y1="1224" x2="584" y2="1224" />
+<text x="428" y="1237">+costoAnterior</text>
+<text x="428" y="1252">+costoNuevo</text>
+<text x="428" y="1267">+ventaAnterior</text>
+<text x="428" y="1282">+ventaNueva</text>
+<text x="428" y="1297">+fechaActualizacion</text>
+<line x1="420" y1="1307" x2="584" y2="1307" />
+<text x="428" y="1320">+new()</text>
+<text x="428" y="1335">+costoVigenteEn(fecha)</text>
+</g>
+<g class="clase" id="ConfiguracionPrecios">
+<rect x="640" y="1200" width="208" height="70" />
+<text x="744" y="1216" class="nombre" text-anchor="middle">ConfiguracionPrecios</text>
+<line x1="640" y1="1224" x2="848" y2="1224" />
+<text x="648" y="1237">+porcentajeRecargo</text>
+<line x1="640" y1="1247" x2="848" y2="1247" />
+<text x="648" y="1260">+calcularPrecioSugerido(costo)</text>
+</g>
+<g class="clase" id="Proveedor">
+<rect x="840" y="880" width="120" height="175" />
+<text x="900" y="896" class="nombre" text-anchor="middle">Proveedor</text>
+<line x1="840" y1="904" x2="960" y2="904" />
+<text x="848" y="917">+CUIT</text>
+<text x="848" y="932">+razonSocial</text>
+<text x="848" y="947">+telefono</text>
+<text x="848" y="962">+email</text>
+<text x="848" y="977">+direccion</text>
+<text x="848" y="992">+activo</text>
+<line x1="840" y1="1002" x2="960" y2="1002" />
+<text x="848" y="1015">+new()</text>
+<text x="848" y="1030">+modificar()</text>
+<text x="848" y="1045">+darDeBaja()</text>
+</g>
+<g class="clase" id="Usuario">
+<rect x="1380" y="40" width="144" height="175" />
+<text x="1452" y="56" class="nombre" text-anchor="middle">Usuario</text>
+<line x1="1380" y1="64" x2="1524" y2="64" />
+<text x="1388" y="77">+usuario</text>
+<text x="1388" y="92">+nombre</text>
+<text x="1388" y="107">+passwordHash</text>
+<text x="1388" y="122">+rol</text>
+<text x="1388" y="137">+activo</text>
+<text x="1388" y="152">+ultimoAcceso</text>
+<line x1="1380" y1="162" x2="1524" y2="162" />
+<text x="1388" y="175">+iniciarSesion()</text>
+<text x="1388" y="190">+verificarPassword()</text>
+<text x="1388" y="205">+cerrarSesion()</text>
+</g>
+<g class="clase" id="Sesion">
+<rect x="1380" y="290" width="151" height="130" />
+<text x="1455.5" y="306" class="nombre" text-anchor="middle">Sesion</text>
+<line x1="1380" y1="314" x2="1531" y2="314" />
+<text x="1388" y="327">+token</text>
+<text x="1388" y="342">+fechaHoraInicio</text>
+<text x="1388" y="357">+fechaHoraVencimiento</text>
+<line x1="1380" y1="367" x2="1531" y2="367" />
+<text x="1388" y="380">+new()</text>
+<text x="1388" y="395">+estaVigente()</text>
+<text x="1388" y="410">+cerrar()</text>
+</g>
+<path class="ancla" d="M 1460 420 L 1487.5 450" />
+<g class="nota"><path d="M 1380 450 L 1585 450 L 1595 460 L 1595 650 L 1380 650 Z" /><path d="M 1585 450 L 1585 460 L 1595 460" />
+<text x="1388" y="467" class="nota-titulo">Usuario / Sesion</text>
+<text x="1388" y="484" class="nota-texto">Solo el rol &quot;administrador&quot; puede</text>
+<text x="1388" y="498" class="nota-texto">iniciar sesión. La contraseña se</text>
+<text x="1388" y="512" class="nota-texto">guarda cifrada (scrypt). La</text>
+<text x="1388" y="526" class="nota-texto">Sesion es un token firmado que</text>
+<text x="1388" y="540" class="nota-texto">vence a las 8 h: no se guarda en</text>
+<text x="1388" y="554" class="nota-texto">la base (clase conceptual). Las</text>
+<text x="1388" y="568" class="nota-texto">relaciones de Usuario con</text>
+<text x="1388" y="582" class="nota-texto">Presupuesto, OrdenDeTrabajo y</text>
+<text x="1388" y="596" class="nota-texto">CEOrdenDeTrabajo (+usuario)</text>
+<text x="1388" y="610" class="nota-texto">también son conceptuales: el</text>
+<text x="1388" y="624" class="nota-texto">sistema todavía no registra qué</text>
+<text x="1388" y="638" class="nota-texto">usuario hizo cada acción.</text>
+</g>
+
+<g class="nota"><path d="M 1380 690 L 1585 690 L 1595 700 L 1595 792 L 1380 792 Z" /><path d="M 1585 690 L 1585 700 L 1595 700" />
+<text x="1388" y="707" class="nota-titulo">Presupuesto</text>
+<text x="1388" y="724" class="nota-texto">El ingreso del vehículo es un</text>
+<text x="1388" y="738" class="nota-texto">Presupuesto Pendiente, sin ítems</text>
+<text x="1388" y="752" class="nota-texto">y sin fechaVigencia. Al emitirlo</text>
+<text x="1388" y="766" class="nota-texto">se cargan los ítems y vence a los</text>
+<text x="1388" y="780" class="nota-texto">10 días.</text>
+</g>
+
+<g class="nota"><path d="M 1380 810 L 1585 810 L 1595 820 L 1595 926 L 1380 926 Z" /><path d="M 1585 810 L 1585 820 L 1595 820" />
+<text x="1388" y="827" class="nota-titulo">Detalles (ítems)</text>
+<text x="1388" y="844" class="nota-texto">Guardan una copia del</text>
+<text x="1388" y="858" class="nota-texto">nombre/descripción y del precio</text>
+<text x="1388" y="872" class="nota-texto">del momento en que se emitieron</text>
+<text x="1388" y="886" class="nota-texto">(precioUnitarioHistorico): los</text>
+<text x="1388" y="900" class="nota-texto">cambios del catálogo no alteran</text>
+<text x="1388" y="914" class="nota-texto">presupuestos ni OT ya emitidos.</text>
+</g>
+
+<g class="nota"><path d="M 1380 960 L 1585 960 L 1595 970 L 1595 1048 L 1380 1048 Z" /><path d="M 1585 960 L 1585 970 L 1595 970" />
+<text x="1388" y="977" class="nota-titulo">Estado</text>
+<text x="1388" y="994" class="nota-texto">Presupuesto: Pendiente, Aprobado,</text>
+<text x="1388" y="1008" class="nota-texto">Rechazado, Vencido. OT:</text>
+<text x="1388" y="1022" class="nota-texto">Pendiente, En proceso, En espera,</text>
+<text x="1388" y="1036" class="nota-texto">Finalizada, Cancelada.</text>
+</g>
+<path class="ancla" d="M 420 1260 L 380 1260" />
+<g class="nota"><path d="M 150 1215 L 370 1215 L 380 1225 L 380 1303 L 150 1303 Z" /><path d="M 370 1215 L 370 1225 L 380 1225" />
+<text x="158" y="1232" class="nota-titulo">HistorialPrecioRepuesto</text>
+<text x="158" y="1249" class="nota-texto">El reporte de costos valúa cada</text>
+<text x="158" y="1263" class="nota-texto">repuesto de la OT con el costo</text>
+<text x="158" y="1277" class="nota-texto">vigente en la fecha en que se cargó</text>
+<text x="158" y="1291" class="nota-texto">(costoVigenteEn).</text>
+</g>
+
+<g class="nota"><path d="M 1380 1080 L 1585 1080 L 1595 1090 L 1595 1196 L 1380 1196 Z" /><path d="M 1585 1080 L 1585 1090 L 1595 1090" />
+<text x="1388" y="1097" class="nota-titulo">Relaciones</text>
+<text x="1388" y="1114" class="nota-texto">Cada línea indica el atributo de</text>
+<text x="1388" y="1128" class="nota-texto">la clase que guarda la referencia</text>
+<text x="1388" y="1142" class="nota-texto">al objeto relacionado (p. ej.</text>
+<text x="1388" y="1156" class="nota-texto">Presupuesto.cliente). En la base</text>
+<text x="1388" y="1170" class="nota-texto">se implementa con una clave</text>
+<text x="1388" y="1184" class="nota-texto">foránea.</text>
+</g>
+</g>
+<text x="30" y="1420" style="font-size:11px; fill:#555">GIA - Gestión Integral Automotriz · Diagrama de clases · Modelo implementado al 22/11/2026</text>
+</svg>

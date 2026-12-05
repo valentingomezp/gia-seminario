@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="970" viewBox="0 0 772 970">
+<title>Estructura de la base de datos (1/2): clientes, presupuestos y órdenes de trabajo</title>
+<style>
+  text { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 13px; fill: #000; }
+  .tabla rect { fill: #fff; stroke: #000; stroke-width: 1.2; }
+  .tabla line { stroke: #000; stroke-width: 1; }
+  .nombre, .pk { font-weight: bold; }
+  .clave { font-size: 12px; }
+  .titulo { font-size: 16px; font-weight: bold; }
+  .area { font-size: 13px; font-weight: bold; fill: #555; }
+  .notas { fill: #fff; stroke: #000; stroke-width: 1; }
+  .nota-titulo { font-weight: bold; }
+  .nota { font-size: 12px; }
+  .pie { font-size: 11px; fill: #555; }
+</style>
+<rect width="100%" height="100%" fill="#fff" />
+<text x="24" y="36" class="titulo">Estructura de la base de datos (1/2): clientes, presupuestos y órdenes de trabajo</text>
+<text x="24" y="68" class="area">Clientes, acceso y estados</text>
+<g class="tabla">
+<rect x="24" y="82" width="194" height="160" />
+<text x="121" y="100" class="nombre" text-anchor="middle">clientes</text>
+<line x1="24" y1="108" x2="218" y2="108" />
+<line x1="74" y1="108" x2="74" y2="242" />
+<text x="31" y="124" class="clave">PK</text>
+<text x="83" y="124" class="pk">id</text>
+<text x="31" y="142" class="clave"></text>
+<text x="83" y="142">nombre</text>
+<text x="31" y="160" class="clave"></text>
+<text x="83" y="160">apellido</text>
+<text x="31" y="178" class="clave"></text>
+<text x="83" y="178">documento</text>
+<text x="31" y="196" class="clave"></text>
+<text x="83" y="196">telefono</text>
+<text x="31" y="214" class="clave"></text>
+<text x="83" y="214">email</text>
+<text x="31" y="232" class="clave"></text>
+<text x="83" y="232">activo</text>
+</g>
+<g class="tabla">
+<rect x="24" y="264" width="194" height="178" />
+<text x="121" y="282" class="nombre" text-anchor="middle">vehiculos</text>
+<line x1="24" y1="290" x2="218" y2="290" />
+<line x1="74" y1="290" x2="74" y2="442" />
+<text x="31" y="306" class="clave">PK</text>
+<text x="83" y="306" class="pk">id</text>
+<text x="31" y="324" class="clave"></text>
+<text x="83" y="324">patente</text>
+<text x="31" y="342" class="clave"></text>
+<text x="83" y="342">marca</text>
+<text x="31" y="360" class="clave"></text>
+<text x="83" y="360">modelo</text>
+<text x="31" y="378" class="clave"></text>
+<text x="83" y="378">anio</text>
+<text x="31" y="396" class="clave"></text>
+<text x="83" y="396">color</text>
+<text x="31" y="414" class="clave"></text>
+<text x="83" y="414">activo</text>
+<text x="31" y="432" class="clave">FK</text>
+<text x="83" y="432">cliente_id</text>
+</g>
+<g class="tabla">
+<rect x="24" y="464" width="194" height="160" />
+<text x="121" y="482" class="nombre" text-anchor="middle">usuarios</text>
+<line x1="24" y1="490" x2="218" y2="490" />
+<line x1="74" y1="490" x2="74" y2="624" />
+<text x="31" y="506" class="clave">PK</text>
+<text x="83" y="506" class="pk">id</text>
+<text x="31" y="524" class="clave"></text>
+<text x="83" y="524">usuario</text>
+<text x="31" y="542" class="clave"></text>
+<text x="83" y="542">nombre</text>
+<text x="31" y="560" class="clave"></text>
+<text x="83" y="560">password_hash</text>
+<text x="31" y="578" class="clave"></text>
+<text x="83" y="578">rol</text>
+<text x="31" y="596" class="clave"></text>
+<text x="83" y="596">activo</text>
+<text x="31" y="614" class="clave"></text>
+<text x="83" y="614">ultimo_acceso</text>
+</g>
+<g class="tabla">
+<rect x="24" y="646" width="194" height="106" />
+<text x="121" y="664" class="nombre" text-anchor="middle">estados</text>
+<line x1="24" y1="672" x2="218" y2="672" />
+<line x1="74" y1="672" x2="74" y2="752" />
+<text x="31" y="688" class="clave">PK</text>
+<text x="83" y="688" class="pk">id</text>
+<text x="31" y="706" class="clave"></text>
+<text x="83" y="706">nombre</text>
+<text x="31" y="724" class="clave"></text>
+<text x="83" y="724">ambito</text>
+<text x="31" y="742" class="clave"></text>
+<text x="83" y="742">descripcion</text>
+</g>
+<g class="tabla">
+<rect x="24" y="774" width="194" height="142" />
+<text x="121" y="792" class="nombre" text-anchor="middle">historial_estados_ot</text>
+<line x1="24" y1="800" x2="218" y2="800" />
+<line x1="74" y1="800" x2="74" y2="916" />
+<text x="31" y="816" class="clave">PK</text>
+<text x="83" y="816" class="pk">id</text>
+<text x="31" y="834" class="clave">FK</text>
+<text x="83" y="834">orden_trabajo_id</text>
+<text x="31" y="852" class="clave">FK</text>
+<text x="83" y="852">estado_anterior_id</text>
+<text x="31" y="870" class="clave">FK</text>
+<text x="83" y="870">estado_nuevo_id</text>
+<text x="31" y="888" class="clave"></text>
+<text x="83" y="888">fecha_hora</text>
+<text x="31" y="906" class="clave"></text>
+<text x="83" y="906">observacion</text>
+</g>
+<text x="240" y="68" class="area">Presupuestos</text>
+<g class="tabla">
+<rect x="240" y="82" width="243" height="232" />
+<text x="361.5" y="100" class="nombre" text-anchor="middle">presupuestos</text>
+<line x1="240" y1="108" x2="483" y2="108" />
+<line x1="290" y1="108" x2="290" y2="314" />
+<text x="247" y="124" class="clave">PK</text>
+<text x="299" y="124" class="pk">id</text>
+<text x="247" y="142" class="clave">FK</text>
+<text x="299" y="142">cliente_id</text>
+<text x="247" y="160" class="clave">FK</text>
+<text x="299" y="160">vehiculo_id</text>
+<text x="247" y="178" class="clave">FK</text>
+<text x="299" y="178">estado_id</text>
+<text x="247" y="196" class="clave"></text>
+<text x="299" y="196">motivo</text>
+<text x="247" y="214" class="clave"></text>
+<text x="299" y="214">diagnostico</text>
+<text x="247" y="232" class="clave"></text>
+<text x="299" y="232">fecha_hora_inicio</text>
+<text x="247" y="250" class="clave"></text>
+<text x="299" y="250">fecha_vigencia</text>
+<text x="247" y="268" class="clave"></text>
+<text x="299" y="268">kilometraje</text>
+<text x="247" y="286" class="clave"></text>
+<text x="299" y="286">nivel_combustible</text>
+<text x="247" y="304" class="clave"></text>
+<text x="299" y="304">estado_visual</text>
+</g>
+<g class="tabla">
+<rect x="240" y="336" width="243" height="196" />
+<text x="361.5" y="354" class="nombre" text-anchor="middle">detalle_servicios</text>
+<line x1="240" y1="362" x2="483" y2="362" />
+<line x1="290" y1="362" x2="290" y2="532" />
+<text x="247" y="378" class="clave">PK</text>
+<text x="299" y="378" class="pk">id</text>
+<text x="247" y="396" class="clave">FK</text>
+<text x="299" y="396">presupuesto_id</text>
+<text x="247" y="414" class="clave">FK</text>
+<text x="299" y="414">servicio_id</text>
+<text x="247" y="432" class="clave"></text>
+<text x="299" y="432">numero_item</text>
+<text x="247" y="450" class="clave"></text>
+<text x="299" y="450">nombre</text>
+<text x="247" y="468" class="clave"></text>
+<text x="299" y="468">cantidad</text>
+<text x="247" y="486" class="clave"></text>
+<text x="299" y="486">precio_unitario_historico</text>
+<text x="247" y="504" class="clave"></text>
+<text x="299" y="504">recargo_descuento</text>
+<text x="247" y="522" class="clave"></text>
+<text x="299" y="522">subtotal</text>
+</g>
+<g class="tabla">
+<rect x="240" y="554" width="243" height="196" />
+<text x="361.5" y="572" class="nombre" text-anchor="middle">detalle_repuestos_insumos</text>
+<line x1="240" y1="580" x2="483" y2="580" />
+<line x1="290" y1="580" x2="290" y2="750" />
+<text x="247" y="596" class="clave">PK</text>
+<text x="299" y="596" class="pk">id</text>
+<text x="247" y="614" class="clave">FK</text>
+<text x="299" y="614">presupuesto_id</text>
+<text x="247" y="632" class="clave"></text>
+<text x="299" y="632">codigo_repuesto</text>
+<text x="247" y="650" class="clave"></text>
+<text x="299" y="650">cuit_proveedor</text>
+<text x="247" y="668" class="clave"></text>
+<text x="299" y="668">numero_item</text>
+<text x="247" y="686" class="clave"></text>
+<text x="299" y="686">descripcion</text>
+<text x="247" y="704" class="clave"></text>
+<text x="299" y="704">cantidad</text>
+<text x="247" y="722" class="clave"></text>
+<text x="299" y="722">precio_unitario_historico</text>
+<text x="247" y="740" class="clave"></text>
+<text x="299" y="740">subtotal</text>
+</g>
+<text x="505" y="68" class="area">Órdenes de trabajo</text>
+<g class="tabla">
+<rect x="505" y="82" width="243" height="232" />
+<text x="626.5" y="100" class="nombre" text-anchor="middle">ordenes_trabajo</text>
+<line x1="505" y1="108" x2="748" y2="108" />
+<line x1="555" y1="108" x2="555" y2="314" />
+<text x="512" y="124" class="clave">PK</text>
+<text x="564" y="124" class="pk">id</text>
+<text x="512" y="142" class="clave">FK</text>
+<text x="564" y="142">presupuesto_id</text>
+<text x="512" y="160" class="clave">FK</text>
+<text x="564" y="160">cliente_id</text>
+<text x="512" y="178" class="clave">FK</text>
+<text x="564" y="178">vehiculo_id</text>
+<text x="512" y="196" class="clave">FK</text>
+<text x="564" y="196">estado_id</text>
+<text x="512" y="214" class="clave"></text>
+<text x="564" y="214">observaciones</text>
+<text x="512" y="232" class="clave"></text>
+<text x="564" y="232">fecha_generacion</text>
+<text x="512" y="250" class="clave"></text>
+<text x="564" y="250">fecha_inicio_trabajo</text>
+<text x="512" y="268" class="clave"></text>
+<text x="564" y="268">fecha_cierre</text>
+<text x="512" y="286" class="clave"></text>
+<text x="564" y="286">fecha_entrega</text>
+<text x="512" y="304" class="clave"></text>
+<text x="564" y="304">stock_devuelto</text>
+</g>
+<g class="tabla">
+<rect x="505" y="336" width="243" height="232" />
+<text x="626.5" y="354" class="nombre" text-anchor="middle">detalle_ot_servicios</text>
+<line x1="505" y1="362" x2="748" y2="362" />
+<line x1="555" y1="362" x2="555" y2="568" />
+<text x="512" y="378" class="clave">PK</text>
+<text x="564" y="378" class="pk">id</text>
+<text x="512" y="396" class="clave">FK</text>
+<text x="564" y="396">orden_trabajo_id</text>
+<text x="512" y="414" class="clave">FK</text>
+<text x="564" y="414">servicio_id</text>
+<text x="512" y="432" class="clave"></text>
+<text x="564" y="432">numero_item</text>
+<text x="512" y="450" class="clave"></text>
+<text x="564" y="450">nombre</text>
+<text x="512" y="468" class="clave"></text>
+<text x="564" y="468">cantidad</text>
+<text x="512" y="486" class="clave"></text>
+<text x="564" y="486">es_adicional</text>
+<text x="512" y="504" class="clave"></text>
+<text x="564" y="504">solicitud_id</text>
+<text x="512" y="522" class="clave"></text>
+<text x="564" y="522">precio_unitario_historico</text>
+<text x="512" y="540" class="clave"></text>
+<text x="564" y="540">recargo_descuento</text>
+<text x="512" y="558" class="clave"></text>
+<text x="564" y="558">subtotal</text>
+</g>
+<g class="tabla">
+<rect x="505" y="590" width="243" height="250" />
+<text x="626.5" y="608" class="nombre" text-anchor="middle">detalle_ot_repuestos</text>
+<line x1="505" y1="616" x2="748" y2="616" />
+<line x1="555" y1="616" x2="555" y2="840" />
+<text x="512" y="632" class="clave">PK</text>
+<text x="564" y="632" class="pk">id</text>
+<text x="512" y="650" class="clave">FK</text>
+<text x="564" y="650">orden_trabajo_id</text>
+<text x="512" y="668" class="clave"></text>
+<text x="564" y="668">codigo_repuesto</text>
+<text x="512" y="686" class="clave"></text>
+<text x="564" y="686">cuit_proveedor</text>
+<text x="512" y="704" class="clave"></text>
+<text x="564" y="704">numero_item</text>
+<text x="512" y="722" class="clave"></text>
+<text x="564" y="722">descripcion</text>
+<text x="512" y="740" class="clave"></text>
+<text x="564" y="740">cantidad</text>
+<text x="512" y="758" class="clave"></text>
+<text x="564" y="758">stock_descontado</text>
+<text x="512" y="776" class="clave"></text>
+<text x="564" y="776">es_adicional</text>
+<text x="512" y="794" class="clave"></text>
+<text x="564" y="794">solicitud_id</text>
+<text x="512" y="812" class="clave"></text>
+<text x="564" y="812">precio_unitario_historico</text>
+<text x="512" y="830" class="clave"></text>
+<text x="564" y="830">subtotal</text>
+</g>
+<text x="24" y="958" class="pie">GIA - Gestión Integral Automotriz · PostgreSQL · Según backend/migrations al 22/11/2026</text>
+</svg>

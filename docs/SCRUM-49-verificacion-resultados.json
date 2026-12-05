@@ -1,0 +1,133 @@
+{
+  "fecha": "2026-10-26",
+  "base": "taller_palomo_test",
+  "lista_para_integracion": false,
+  "backend_aislado": {
+    "aprobadas": 64,
+    "fallidas": 0
+  },
+  "frontend": {
+    "aprobadas": 56,
+    "fallidas": 0
+  },
+  "postgres": {
+    "total": 28,
+    "aprobadas": 2,
+    "fallidas_por_precondicion": 26,
+    "motivo": "Falta la columna repuestos_insumos.activo; los 26 cuerpos de prueba dependientes no se ejecutaron.",
+    "casos": [
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos alta inicial conserva precios sin fecha ni historial ficticios",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos actualiza únicamente costo, persiste historial y fecha del servidor",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos actualiza únicamente venta, persiste historial y fecha del servidor",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos sin cambios no agrega historial ni modifica fecha/updated_at",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos venta igual al costo es válida",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe 0 en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe -1 en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe \"no-numérico\" en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe \"160\" en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe null en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe true en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe 1.001 en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza importe 100000000 en costo y venta sin tocar datos",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza NaN finito antes de escribir (servicio real)",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza Infinity finito antes de escribir (servicio real)",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza -Infinity finito antes de escribir (servicio real)",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos rechaza venta inferior al costo y costo superior a venta",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos sin confirmación no escribe precios, historial ni fecha",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos edición general cambia descripción/unidad/stock y preserva importes, historial y fecha específica",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos PUT general rechaza precios sin aplicar cambios parciales",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos baja lógica impide modificar y conserva consulta del historial",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos revisión obsoleta devuelve 409 sin sobrescribir precios",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos dos actualizaciones concurrentes registran una cadena consistente con bloqueo real",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos igual código con otro proveedor mantiene precios e historial independientes",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos PostgreSQL revierte todo si falla después de INSERT del historial",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Repuestos PostgreSQL revierte todo si falla después de UPDATE de precio y fecha",
+        "estado": "pendiente_por_esquema"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Configuración recargo se escribe y relee en PostgreSQL sin modificar la configuración compartida al terminar",
+        "estado": "aprobado"
+      },
+      {
+        "nombre": "SCRUM-49 / PostgreSQL real / Configuración recargo inválido o sin confirmar no cambia PostgreSQL",
+        "estado": "aprobado"
+      }
+    ]
+  }
+}

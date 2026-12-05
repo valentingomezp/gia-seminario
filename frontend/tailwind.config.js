@@ -1,0 +1,80 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Barlow', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+      },
+      colors: {
+        // Roles visuales compartidos por ambos temas; las paletas originales se conservan.
+        'lienzo': 'rgb(var(--color-lienzo) / <alpha-value>)',
+        'superposicion': 'rgb(var(--color-superposicion) / <alpha-value>)',
+        'borde-control': 'rgb(var(--color-borde-control) / <alpha-value>)',
+        'superficie-lateral': 'rgb(var(--color-superficie-lateral) / <alpha-value>)',
+        'contenido-fuerte': 'rgb(var(--color-contenido-fuerte) / <alpha-value>)',
+        'contenido': 'rgb(var(--color-contenido) / <alpha-value>)',
+        'superficie': 'rgb(var(--color-superficie) / <alpha-value>)',
+        'contenido-apoyo': 'rgb(var(--color-contenido-apoyo) / <alpha-value>)',
+        'contenido-marca-700': 'rgb(var(--color-contenido-marca-700) / <alpha-value>)',
+        'contenido-titulo': 'rgb(var(--color-contenido-titulo) / <alpha-value>)',
+        'superficie-marca-600': 'rgb(var(--color-superficie-marca-600) / <alpha-value>)',
+        'borde': 'rgb(var(--color-borde) / <alpha-value>)',
+        'superficie-suave': 'rgb(var(--color-superficie-suave) / <alpha-value>)',
+        'contenido-secundario': 'rgb(var(--color-contenido-secundario) / <alpha-value>)',
+        'borde-hover': 'rgb(var(--color-borde-hover) / <alpha-value>)',
+        'foco': 'rgb(var(--color-foco) / <alpha-value>)',
+        'accion': 'rgb(var(--color-accion) / <alpha-value>)',
+        'separador': 'rgb(var(--color-separador) / <alpha-value>)',
+        'borde-exito-200': 'rgb(var(--color-borde-exito-200) / <alpha-value>)',
+        'superficie-exito-50': 'rgb(var(--color-superficie-exito-50) / <alpha-value>)',
+        'contenido-exito-700': 'rgb(var(--color-contenido-exito-700) / <alpha-value>)',
+        'contenido-tenue': 'rgb(var(--color-contenido-tenue) / <alpha-value>)',
+        'superficie-error-50': 'rgb(var(--color-superficie-error-50) / <alpha-value>)',
+        'contenido-error-700': 'rgb(var(--color-contenido-error-700) / <alpha-value>)',
+        'borde-error-200': 'rgb(var(--color-borde-error-200) / <alpha-value>)',
+        'superficie-alerta-50': 'rgb(var(--color-superficie-alerta-50) / <alpha-value>)',
+        'contenido-alerta-800': 'rgb(var(--color-contenido-alerta-800) / <alpha-value>)',
+        'borde-alerta-200': 'rgb(var(--color-borde-alerta-200) / <alpha-value>)',
+        'borde-destacado': 'rgb(var(--color-borde-destacado) / <alpha-value>)',
+        'contenido-alerta-700': 'rgb(var(--color-contenido-alerta-700) / <alpha-value>)',
+        'borde-info-200': 'rgb(var(--color-borde-info-200) / <alpha-value>)',
+        'superficie-info-50': 'rgb(var(--color-superficie-info-50) / <alpha-value>)',
+        'contenido-info-800': 'rgb(var(--color-contenido-info-800) / <alpha-value>)',
+        'superficie-alerta-100': 'rgb(var(--color-superficie-alerta-100) / <alpha-value>)',
+        'superficie-error-100': 'rgb(var(--color-superficie-error-100) / <alpha-value>)',
+        'superficie-exito-100': 'rgb(var(--color-superficie-exito-100) / <alpha-value>)',
+        'contenido-info-700': 'rgb(var(--color-contenido-info-700) / <alpha-value>)',
+        'superficie-info-100': 'rgb(var(--color-superficie-info-100) / <alpha-value>)',
+        'borde-foco': 'rgb(var(--color-borde-foco) / <alpha-value>)',
+        'foco-suave': 'rgb(var(--color-foco-suave) / <alpha-value>)',
+        'accion-hover': 'rgb(var(--color-accion-hover) / <alpha-value>)',
+        'superficie-error-700': 'rgb(var(--color-superficie-error-700) / <alpha-value>)',
+        'superficie-error-800': 'rgb(var(--color-superficie-error-800) / <alpha-value>)',
+        'superficie-exito-700': 'rgb(var(--color-superficie-exito-700) / <alpha-value>)',
+        'superficie-exito-800': 'rgb(var(--color-superficie-exito-800) / <alpha-value>)',
+        'borde-marca-600': 'rgb(var(--color-borde-marca-600) / <alpha-value>)',
+        'contenido-exito-800': 'rgb(var(--color-contenido-exito-800) / <alpha-value>)',
+        'contenido-error-800': 'rgb(var(--color-contenido-error-800) / <alpha-value>)',
+        'contenido-alerta-900': 'rgb(var(--color-contenido-alerta-900) / <alpha-value>)',
+
+        // Cemento de la pared: fondos, bordes y textos.
+        slate: {
+          50: '#F4F4F2', 100: '#EAEAE7', 200: '#DCDCD8', 300: '#C6C6C1', 400: '#93938D',
+          500: '#65655F', 600: '#4C4C47', 700: '#393935', 800: '#272724', 900: '#191917',
+        },
+        // Rojo de las letras del cartel: identidad y ubicación, nunca acciones.
+        marca: { 50: '#FBECED', 100: '#F6D5D7', 600: '#C4202C', 700: '#A31A25' },
+        // Azul de los tambores y de la franja de la patente: solo información.
+        blue: {
+          50: '#EDF3F9', 100: '#D9E6F2', 200: '#B9D0E6', 300: '#8FB2D4', 400: '#5C8DBE',
+          500: '#3672A8', 600: '#1F5E9E', 700: '#194C80', 800: '#143D66', 900: '#0F2E4D',
+        },
+      },
+    },
+  },
+  plugins: [],
+}

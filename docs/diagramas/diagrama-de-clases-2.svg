@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="877" height="1210" viewBox="0 0 877 1210">
+<title>Diagrama de clases (2/2): catálogo, precios y acceso</title>
+<defs>
+  <marker id="flecha" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#000" stroke-width="1.2" />
+  </marker>
+  <marker id="flecha-inicio" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#000" stroke-width="1.2" />
+  </marker>
+  <marker id="rombo-lleno" viewBox="0 0 18 10" refX="17" refY="5" markerWidth="18" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M 1 5 L 9 1 L 17 5 L 9 9 Z" fill="#000" stroke="#000" />
+  </marker>
+  <marker id="rombo-vacio" viewBox="0 0 18 10" refX="17" refY="5" markerWidth="18" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M 1 5 L 9 1 L 17 5 L 9 9 Z" fill="#fff" stroke="#000" />
+  </marker>
+</defs>
+<style>
+  text { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 12px; fill: #000; }
+  .clase rect { fill: #fff; stroke: #000; stroke-width: 1.2; }
+  .clase line { stroke: #000; stroke-width: 1; }
+  .nombre { font-weight: bold; }
+  .relacion { fill: none; stroke: #000; stroke-width: 1.1; }
+  .mult, .rol { font-size: 11px; }
+  .rol { font-style: italic; fill: #222; }
+  .nota path { fill: #fff; stroke: #000; stroke-width: 1; }
+  .nota-titulo { font-weight: bold; font-size: 11px; }
+  .nota-texto { font-size: 11px; }
+  .ancla { fill: none; stroke: #000; stroke-width: 1; stroke-dasharray: 4 3; }
+</style>
+
+<style>
+  .fantasma rect { fill: #fff; stroke: #000; stroke-width: 1; stroke-dasharray: 5 3; }
+  .fantasma-texto { font-size: 10px; fill: #555; }
+  .referencias { fill: #fff; stroke: #000; stroke-width: 1; }
+  .titulo { font-size: 15px; font-weight: bold; }
+  .pie { font-size: 11px; fill: #555; }
+</style>
+<rect width="100%" height="100%" fill="#fff" />
+<g transform="translate(63 0)">
+<text x="20" y="28" class="titulo">Diagrama de clases (2/2): catálogo, precios y acceso</text>
+<path class="relacion" d="M 154 79 L 300 79" marker-end="url(#flecha)" />
+<text x="160" y="74" class="mult" text-anchor="start">0..*</text>
+<text x="294" y="74" class="mult" text-anchor="end">1</text>
+<text x="227" y="74" class="rol" text-anchor="middle">+servicio</text>
+<path class="relacion" d="M 170 149 L 300 149" marker-end="url(#flecha)" />
+<text x="176" y="144" class="mult" text-anchor="start">0..*</text>
+<text x="294" y="144" class="mult" text-anchor="end">1</text>
+<text x="235" y="144" class="rol" text-anchor="middle">+servicio</text>
+<path class="relacion" d="M 162 269 L 300 269" marker-end="url(#flecha)" />
+<text x="168" y="264" class="mult" text-anchor="start">0..*</text>
+<text x="294" y="264" class="mult" text-anchor="end">1</text>
+<text x="231" y="264" class="rol" text-anchor="middle">+repuestoInsumo</text>
+<path class="relacion" d="M 177 339 L 300 339" marker-end="url(#flecha)" />
+<text x="183" y="334" class="mult" text-anchor="start">0..*</text>
+<text x="294" y="334" class="mult" text-anchor="end">1</text>
+<text x="238.5" y="353" class="rol" text-anchor="middle">+repuestoInsumo</text>
+<path class="relacion" d="M 190 440 L 300 440" marker-start="url(#rombo-vacio)" />
+<text x="210" y="435" class="mult" text-anchor="start">0..1</text>
+<text x="294" y="435" class="mult" text-anchor="end">0..*</text>
+<text x="245" y="454" class="rol" text-anchor="middle">+repuestoGeneral</text>
+<path class="relacion" d="M 483 360 L 590 360" marker-end="url(#flecha)" />
+<text x="489" y="355" class="mult" text-anchor="start">0..*</text>
+<text x="584" y="355" class="mult" text-anchor="end">1</text>
+<text x="536.5" y="374" class="rol" text-anchor="middle">+proveedor</text>
+<path class="relacion" d="M 330 508 L 330 560" marker-start="url(#rombo-lleno)" />
+<text x="338" y="537" class="mult">1</text>
+<text x="335" y="552" class="mult">0..*</text>
+<text x="325" y="538" class="rol" text-anchor="end">+repuestoInsumo</text>
+<path class="relacion" d="M 470 508 L 470 560" marker-end="url(#flecha)" stroke-dasharray="6 4" />
+
+
+<text x="475" y="538" class="rol">«usa»</text>
+<path class="relacion" d="M 130 764 L 330 764" marker-end="url(#flecha)" />
+<text x="136" y="759" class="mult" text-anchor="start">0..*</text>
+<text x="324" y="759" class="mult" text-anchor="end">1</text>
+<text x="230" y="759" class="rol" text-anchor="middle">+usuario</text>
+<path class="relacion" d="M 147 824 L 330 824" marker-end="url(#flecha)" />
+<text x="153" y="819" class="mult" text-anchor="start">0..*</text>
+<text x="324" y="819" class="mult" text-anchor="end">1</text>
+<text x="238.5" y="819" class="rol" text-anchor="middle">+usuario</text>
+<path class="relacion" d="M 162 884 L 330 884" marker-end="url(#flecha)" />
+<text x="168" y="879" class="mult" text-anchor="start">0..*</text>
+<text x="324" y="879" class="mult" text-anchor="end">1</text>
+<text x="246" y="879" class="rol" text-anchor="middle">+usuario</text>
+<path class="relacion" d="M 474 822 L 560 822" marker-start="url(#rombo-lleno)" />
+<text x="494" y="817" class="mult" text-anchor="start">1</text>
+<text x="554" y="817" class="mult" text-anchor="end">0..*</text>
+<text x="517" y="836" class="rol" text-anchor="middle">+usuario</text>
+<g class="clase" id="Servicio">
+<rect x="300" y="50" width="120" height="138" />
+<text x="360" y="66" class="nombre" text-anchor="middle">Servicio</text>
+<line x1="300" y1="74" x2="420" y2="74" />
+<text x="308" y="87">+nombre</text>
+<text x="308" y="101">+descripcion</text>
+<text x="308" y="115">+precioBase</text>
+<text x="308" y="129">+activo</text>
+<line x1="300" y1="138" x2="420" y2="138" />
+<text x="308" y="151">+new()</text>
+<text x="308" y="165">+modificar()</text>
+<text x="308" y="179">+darDeBaja()</text>
+</g>
+<g class="clase" id="RepuestoInsumo">
+<rect x="300" y="230" width="183" height="278" />
+<text x="391.5" y="246" class="nombre" text-anchor="middle">RepuestoInsumo</text>
+<line x1="300" y1="254" x2="483" y2="254" />
+<text x="308" y="267">+codigo</text>
+<text x="308" y="281">+marca</text>
+<text x="308" y="295">+descripcion</text>
+<text x="308" y="309">+esFraccionable</text>
+<text x="308" y="323">+unidadMedida</text>
+<text x="308" y="337">+stockActual</text>
+<text x="308" y="351">+stockMinimo</text>
+<text x="308" y="365">+precioCosto</text>
+<text x="308" y="379">+precioVenta</text>
+<text x="308" y="393">+fechaActualizacionPrecios</text>
+<text x="308" y="407">+activo</text>
+<line x1="300" y1="416" x2="483" y2="416" />
+<text x="308" y="429">+new()</text>
+<text x="308" y="443">+modificar()</text>
+<text x="308" y="457">+darDeBaja()</text>
+<text x="308" y="471">+actualizarPrecios()</text>
+<text x="308" y="485">+registrarIngresoStock()</text>
+<text x="308" y="499">+calcularEstadoStock()</text>
+</g>
+<g class="clase" id="RepuestoGeneral">
+<rect x="20" y="400" width="170" height="96" />
+<text x="105" y="416" class="nombre" text-anchor="middle">RepuestoGeneral</text>
+<line x1="20" y1="424" x2="190" y2="424" />
+<text x="28" y="437">+nombre</text>
+<text x="28" y="451">+activo</text>
+<line x1="20" y1="460" x2="190" y2="460" />
+<text x="28" y="473">+new()</text>
+<text x="28" y="487">+calcularEstadoGeneral()</text>
+</g>
+<g class="clase" id="Proveedor">
+<rect x="590" y="300" width="120" height="166" />
+<text x="650" y="316" class="nombre" text-anchor="middle">Proveedor</text>
+<line x1="590" y1="324" x2="710" y2="324" />
+<text x="598" y="337">+CUIT</text>
+<text x="598" y="351">+razonSocial</text>
+<text x="598" y="365">+telefono</text>
+<text x="598" y="379">+email</text>
+<text x="598" y="393">+direccion</text>
+<text x="598" y="407">+activo</text>
+<line x1="590" y1="416" x2="710" y2="416" />
+<text x="598" y="429">+new()</text>
+<text x="598" y="443">+modificar()</text>
+<text x="598" y="457">+darDeBaja()</text>
+</g>
+<g class="clase" id="HistorialPrecioRepuesto">
+<rect x="240" y="560" width="164" height="138" />
+<text x="322" y="576" class="nombre" text-anchor="middle">HistorialPrecioRepuesto</text>
+<line x1="240" y1="584" x2="404" y2="584" />
+<text x="248" y="597">+costoAnterior</text>
+<text x="248" y="611">+costoNuevo</text>
+<text x="248" y="625">+ventaAnterior</text>
+<text x="248" y="639">+ventaNueva</text>
+<text x="248" y="653">+fechaActualizacion</text>
+<line x1="240" y1="662" x2="404" y2="662" />
+<text x="248" y="675">+new()</text>
+<text x="248" y="689">+costoVigenteEn(fecha)</text>
+</g>
+<g class="clase" id="ConfiguracionPrecios">
+<rect x="450" y="560" width="208" height="68" />
+<text x="554" y="576" class="nombre" text-anchor="middle">ConfiguracionPrecios</text>
+<line x1="450" y1="584" x2="658" y2="584" />
+<text x="458" y="597">+porcentajeRecargo</text>
+<line x1="450" y1="606" x2="658" y2="606" />
+<text x="458" y="619">+calcularPrecioSugerido(costo)</text>
+</g>
+<g class="clase" id="Usuario">
+<rect x="330" y="740" width="144" height="166" />
+<text x="402" y="756" class="nombre" text-anchor="middle">Usuario</text>
+<line x1="330" y1="764" x2="474" y2="764" />
+<text x="338" y="777">+usuario</text>
+<text x="338" y="791">+nombre</text>
+<text x="338" y="805">+passwordHash</text>
+<text x="338" y="819">+rol</text>
+<text x="338" y="833">+activo</text>
+<text x="338" y="847">+ultimoAcceso</text>
+<line x1="330" y1="856" x2="474" y2="856" />
+<text x="338" y="869">+iniciarSesion()</text>
+<text x="338" y="883">+verificarPassword()</text>
+<text x="338" y="897">+cerrarSesion()</text>
+</g>
+<g class="clase" id="Sesion">
+<rect x="560" y="760" width="151" height="124" />
+<text x="635.5" y="776" class="nombre" text-anchor="middle">Sesion</text>
+<line x1="560" y1="784" x2="711" y2="784" />
+<text x="568" y="797">+token</text>
+<text x="568" y="811">+fechaHoraInicio</text>
+<text x="568" y="825">+fechaHoraVencimiento</text>
+<line x1="560" y1="834" x2="711" y2="834" />
+<text x="568" y="847">+new()</text>
+<text x="568" y="861">+estaVigente()</text>
+<text x="568" y="875">+cerrar()</text>
+</g>
+<g class="fantasma">
+<rect x="20" y="60" width="134" height="38" />
+<text x="87" y="76" class="nombre" text-anchor="middle">DetalleServicio</text>
+<text x="87" y="90" class="fantasma-texto" text-anchor="middle">(ver página 1)</text>
+</g>
+<g class="fantasma">
+<rect x="20" y="130" width="150" height="38" />
+<text x="95" y="146" class="nombre" text-anchor="middle">DetalleOTServicio</text>
+<text x="95" y="160" class="fantasma-texto" text-anchor="middle">(ver página 1)</text>
+</g>
+<g class="fantasma">
+<rect x="20" y="250" width="142" height="38" />
+<text x="91" y="266" class="nombre" text-anchor="middle">DetalleRepInsumo</text>
+<text x="91" y="280" class="fantasma-texto" text-anchor="middle">(ver página 1)</text>
+</g>
+<g class="fantasma">
+<rect x="20" y="320" width="157" height="38" />
+<text x="98.5" y="336" class="nombre" text-anchor="middle">DetalleOTRepInsumo</text>
+<text x="98.5" y="350" class="fantasma-texto" text-anchor="middle">(ver página 1)</text>
+</g>
+<g class="fantasma">
+<rect x="20" y="745" width="110" height="38" />
+<text x="75" y="761" class="nombre" text-anchor="middle">Presupuesto</text>
+<text x="75" y="775" class="fantasma-texto" text-anchor="middle">(ver página 1)</text>
+</g>
+<g class="fantasma">
+<rect x="20" y="805" width="127" height="38" />
+<text x="83.5" y="821" class="nombre" text-anchor="middle">OrdenDeTrabajo</text>
+<text x="83.5" y="835" class="fantasma-texto" text-anchor="middle">(ver página 1)</text>
+</g>
+<g class="fantasma">
+<rect x="20" y="865" width="142" height="38" />
+<text x="91" y="881" class="nombre" text-anchor="middle">CEOrdenDeTrabajo</text>
+<text x="91" y="895" class="fantasma-texto" text-anchor="middle">(ver página 1)</text>
+</g>
+<rect x="20" y="926" width="711" height="242" class="referencias" />
+<text x="32" y="946" class="nota-titulo">Referencias</text>
+<text x="32" y="964" class="nota-texto">• Cajas punteadas: clases de la página 1 que se relacionan con las de esta página.</text>
+<text x="32" y="979" class="nota-texto">• Cada línea indica el atributo de la clase que guarda la referencia al objeto relacionado (p. ej.</text>
+<text x="32" y="994" class="nota-texto">   Presupuesto.cliente).</text>
+<text x="32" y="1009" class="nota-texto">• Presupuesto: el ingreso del vehículo es un Presupuesto Pendiente, sin ítems y sin fechaVigencia; al emitirlo se</text>
+<text x="32" y="1024" class="nota-texto">   cargan los ítems y vence a los 10 días.</text>
+<text x="32" y="1039" class="nota-texto">• Ítems (detalles): guardan una copia del nombre y del precio del momento (precioUnitarioHistorico); los cambios</text>
+<text x="32" y="1054" class="nota-texto">   del catálogo no alteran presupuestos ni OT emitidos.</text>
+<text x="32" y="1069" class="nota-texto">• Estado: Presupuesto (Pendiente, Aprobado, Rechazado, Vencido) y OT (Pendiente, En proceso, En espera,</text>
+<text x="32" y="1084" class="nota-texto">   Finalizada, Cancelada).</text>
+<text x="32" y="1099" class="nota-texto">• HistorialPrecioRepuesto: el reporte de costos valúa cada repuesto con el costo vigente cuando se cargó en la OT</text>
+<text x="32" y="1114" class="nota-texto">   (costoVigenteEn).</text>
+<text x="32" y="1129" class="nota-texto">• Usuario / Sesion: solo el rol administrador inicia sesión y la contraseña se guarda cifrada. Sesion es</text>
+<text x="32" y="1144" class="nota-texto">   conceptual (token firmado de 8 h, no se guarda en la base), igual que las relaciones de Usuario con Presupuesto,</text>
+<text x="32" y="1159" class="nota-texto">   OrdenDeTrabajo y CEOrdenDeTrabajo.</text>
+<text x="20" y="1196" class="pie">GIA - Gestión Integral Automotriz · Modelo implementado al 22/11/2026</text>
+</g>
+</svg>
